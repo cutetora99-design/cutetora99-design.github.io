@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<title>TORA ｜ おかえり・歡迎回家</title>
+<meta name="description" content="TORA — 努力生活的溫柔打工貓。今夜もここにいるよ。" />
+
+<!-- ════════════════════════════════════════════════════════════
+     TORA の小部屋｜Beacons 風個人首頁（上線版・英文檔名）
+     使用方式：修改這個資料夾內的 index.html 或「網頁圖」素材後，
+     把整個 TORA首頁_上線版 資料夾拖到 Netlify 專案 Deploys 頁更新現有網站。
+
+     必備結構（檔名一定要完全一樣）：
+       index.html
+       網頁圖/hero-day.png       ← F03_坐正揮手招呼.png
+       網頁圖/hero-night.png     ← ChatGPT Image …下午08_11_23.png（睡衣星空）
+       網頁圖/whisper.png        ← F05_捧零食真心話.png
+       網頁圖/heart.png          ← F06_比愛心道別.png
+       網頁圖/diary-1.png ~ diary-10.png  ← 今日の日誌輪播圖
+     ════════════════════════════════════════════════════════════ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg-top:#FBEFE0; --bg-bot:#F3E7D7;
+  --card:#FFFCF6; --card-2:#FFF6EA;
+  --ink:#5A4632; --ink-soft:#9A8369; --ink-faint:#B9A488;
+  --primary:#C96F3B; --accent:#F39C3D; --deep:#8B5E3C; --cream:#FFF4E6;
+  --line:rgba(139,94,60,.12); --glow:rgba(243,156,61,.30);
+  --shadow:0 14px 34px -16px rgba(139,94,60,.45);
+  --shadow-soft:0 8px 22px -14px rgba(139,94,60,.40);
+  --star:rgba(255,255,255,0); --vignette:rgba(255,240,220,0);
+}
+body.night{
+  --bg-top:#1E1610; --bg-bot:#2B2017;
+  --card:#332619; --card-2:#3A2C1D;
+  --ink:#F3E7D7; --ink-soft:#CBAE8E; --ink-faint:#9C8265;
+  --primary:#F0A85C; --accent:#F8B96A; --deep:#E8C9A0; --cream:#FFF4E6;
+  --line:rgba(243,231,215,.12); --glow:rgba(243,156,61,.34);
+  --shadow:0 18px 40px -16px rgba(0,0,0,.6);
+  --shadow-soft:0 10px 26px -14px rgba(0,0,0,.55);
+  --star:rgba(255,250,240,.9); --vignette:rgba(20,14,9,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic","Hiragino Maru Gothic ProN","Poppins",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bot) 100%);
+  min-height:100dvh; transition:background .9s ease,color .9s ease; overflow-x:hidden; line-height:1.7;
+}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;top:-60px;right:-40px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--glow),transparent 70%);filter:blur(6px);opacity:.9;transition:opacity .9s ease;}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%,var(--star),transparent),
+    radial-gradient(1.2px 1.2px at 28% 9%,var(--star),transparent),
+    radial-gradient(1.6px 1.6px at 47% 22%,var(--star),transparent),
+    radial-gradient(1.1px 1.1px at 65% 12%,var(--star),transparent),
+    radial-gradient(1.5px 1.5px at 82% 25%,var(--star),transparent),
+    radial-gradient(1.2px 1.2px at 91% 8%,var(--star),transparent),
+    radial-gradient(1.3px 1.3px at 20% 33%,var(--star),transparent),
+    radial-gradient(1.1px 1.1px at 74% 35%,var(--star),transparent);
+  animation:twinkle 5s ease-in-out infinite;}
+body.night .stars{opacity:.55;}
+@keyframes twinkle{0%,100%{opacity:.35;}50%{opacity:.65;}}
+.motes{position:absolute;inset:0;}
+.mote{position:absolute;bottom:-20px;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow),transparent 70%);opacity:0;animation:rise linear infinite;}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) scale(.6);opacity:0;}
+  12%{opacity:.9;}
+  100%{transform:translateY(-112vh) translateX(28px) scale(1);opacity:0;}
+}
+.wrap{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:18px 20px 54px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;
+  font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.14em;color:var(--ink-faint);
+  text-transform:uppercase;margin-bottom:8px;}
+.toggle{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;color:var(--ink-soft);font-size:13px;box-shadow:var(--shadow-soft);
+  transition:transform .25s ease,background .9s ease;}
+.toggle:hover{transform:translateY(-1px);}
+.toggle .ico{font-size:14px;}
+.hero{text-align:center;padding-top:6px;}
+.status{display:inline-flex;align-items:center;gap:8px;margin:6px 0 16px;
+  background:var(--cream);border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px 7px 12px;font-size:13.5px;color:var(--deep);box-shadow:var(--shadow-soft);}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);position:relative;}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 1.8s ease-out infinite;}
+@keyframes ping{0%{transform:scale(1);opacity:.7;}80%,100%{transform:scale(2.6);opacity:0;}}
+.portrait{position:relative;width:100%;border-radius:30px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);background:var(--card-2);
+  aspect-ratio:5/4;animation:floaty 7s ease-in-out infinite;}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:opacity .9s ease;}
+.portrait::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 50% 0%,transparent 55%,var(--vignette) 100%),
+    linear-gradient(180deg,transparent 60%,rgba(0,0,0,.10) 100%);}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.name{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:.22em;
+  font-size:34px;margin:20px 0 0;color:var(--ink);}
+.name .kanji{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:700;letter-spacing:.1em;
+  font-size:16px;color:var(--accent);display:block;margin-top:2px;}
+.tagline-jp{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:500;font-size:18px;margin:14px 0 2px;color:var(--ink);}
+.tagline-zh{font-size:14px;color:var(--ink-soft);margin:0;letter-spacing:.04em;}
+.greet{margin-top:14px;font-size:13px;color:var(--ink-faint);letter-spacing:.05em;}
+.whisper{margin:26px 0 6px;background:var(--card);border:1px solid var(--line);
+  border-radius:22px;padding:18px 20px;box-shadow:var(--shadow-soft);display:flex;gap:13px;align-items:center;}
+.whisper .pic{flex:0 0 52px;width:52px;height:52px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--cream);box-shadow:var(--shadow-soft);background:var(--card-2);}
+.whisper .pic img{width:100%;height:100%;object-fit:cover;}
+.whisper .txt{min-height:72px;display:flex;flex-direction:column;justify-content:center;}
+.whisper .line{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-size:15px;line-height:1.65;color:var(--ink);transition:opacity .6s ease;word-break:normal;overflow-wrap:break-word;line-break:strict;}
+.whisper .line small{display:block;font-size:12px;color:var(--ink-faint);margin-top:3px;line-height:1.5;word-break:normal;overflow-wrap:break-word;line-break:strict;}
+.sec-label{display:flex;align-items:center;gap:12px;margin:34px 2px 16px;color:var(--ink-faint);font-size:12.5px;letter-spacing:.18em;}
+.sec-label::before,.sec-label::after{content:"";height:1px;flex:1;background:var(--line);}
+.sec-label span{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;white-space:nowrap;}
+.links{display:flex;flex-direction:column;gap:13px;}
+.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:15px 17px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;
+  background:linear-gradient(180deg,var(--accent),var(--primary));transition:width .28s ease;}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow);outline:none;}
+.card:hover::before{width:5px;}
+.ic{flex:0 0 46px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:var(--card-2);color:var(--primary);box-shadow:var(--shadow-soft);}
+.ic svg{width:24px;height:24px;}
+.ic .emo{font-size:23px;line-height:1;}
+.meta{flex:1;min-width:0;}
+.meta .t{display:block;font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:700;font-size:16px;color:var(--ink);line-height:1.35;}
+.meta .s{display:block;font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;margin-top:5px;line-height:1.45;}
+.go{flex:0 0 auto;color:var(--ink-faint);font-size:18px;transition:transform .28s ease;}
+.card:hover .go{transform:translateX(4px);color:var(--primary);}
+.card.soon{cursor:default;opacity:.72;}
+.card.soon:hover{transform:none;box-shadow:var(--shadow-soft);}
+.card.soon:hover::before{width:0;}
+.card.soon .ic{background:transparent;border:1px dashed var(--line);box-shadow:none;color:var(--ink-faint);}
+.pill{flex:0 0 auto;font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-size:11px;font-weight:700;color:#8B5E3C;
+  background:var(--cream);border:1px solid rgba(139,94,60,.25);border-radius:999px;padding:4px 10px;letter-spacing:.06em;}
+.cta{margin-top:30px;text-align:center;background:var(--card);border:1px solid var(--line);
+  border-radius:26px;padding:24px 22px 22px;box-shadow:var(--shadow-soft);position:relative;}
+.cta .heart{width:78px;height:78px;border-radius:50%;overflow:hidden;margin:-52px auto 12px;
+  border:3px solid var(--cream);box-shadow:var(--shadow);background:var(--card-2);}
+.cta .heart img{width:100%;height:100%;object-fit:cover;}
+.cta .jp{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-size:16px;color:var(--ink);margin:0 0 4px;}
+.cta .zh{font-size:13px;color:var(--ink-soft);margin:0 0 16px;}
+.cta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  background:linear-gradient(180deg,var(--accent),var(--primary));color:#fff;
+  font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:500;font-size:15px;
+  padding:12px 26px;border-radius:999px;box-shadow:var(--shadow);transition:transform .25s ease,filter .25s ease;}
+.cta a:hover{transform:translateY(-2px) scale(1.02);filter:saturate(1.08);}
+.contact{margin-top:28px;text-align:center;}
+.contact .ct-jp{display:block;font-family:"Shippori Mincho",serif;font-size:13px;color:var(--ink-soft);margin-bottom:11px;letter-spacing:.1em;}
+.contact .ct-btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 24px;
+  color:var(--deep);font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-weight:700;font-size:14px;
+  box-shadow:var(--shadow-soft);transition:transform .25s ease,box-shadow .25s ease;}
+.contact .ct-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.foot{margin-top:36px;text-align:center;color:var(--ink-faint);font-size:12px;letter-spacing:.04em;}
+.foot .nav{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;color:var(--ink-soft);margin-bottom:8px;font-size:13px;}
+.foot .ip{opacity:.8;} .foot .ip b{color:var(--deep);font-weight:500;}
+.foot .tiny{display:block;margin-top:7px;font-size:10px;opacity:.7;line-height:1.7;letter-spacing:.02em;}
+.diary{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:22px 20px 18px;box-shadow:var(--shadow);margin-top:6px;}
+.diary .tape{position:absolute;top:-9px;width:72px;height:25px;border-radius:2px;
+  background:rgba(214,196,170,.42);box-shadow:0 2px 6px rgba(139,94,60,.16);}
+body.night .diary .tape{background:rgba(243,231,215,.16);}
+.diary .tape.l{left:24px;transform:rotate(-6deg);}
+.diary .tape.r{right:24px;transform:rotate(5deg);}
+.diary .dhead{display:flex;align-items:baseline;gap:11px;margin:4px 2px 14px;}
+.diary .ddate{font-family:"Shippori Mincho",serif;font-size:26px;color:var(--deep);letter-spacing:.06em;}
+.diary .dwd{font-family:"Shippori Mincho",serif;font-size:14px;color:var(--ink-soft);}
+.diary .dcat{margin-left:auto;align-self:center;font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;
+  font-size:11.5px;color:var(--deep);background:var(--cream);border:1px solid var(--line);
+  border-radius:999px;padding:4px 11px;letter-spacing:.04em;white-space:nowrap;}
+.diary .dpic{position:relative;border-radius:9px;overflow:hidden;aspect-ratio:1/1;
+  box-shadow:var(--shadow-soft);background:var(--card-2);}
+.diary .dpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:opacity .9s ease;}
+.diary .dpic #diaryImgB{opacity:0;}
+.diary .dquote{text-align:center;padding:18px 6px 2px;}
+.diary .djp{font-family:"Shippori Mincho",serif;font-size:21px;line-height:1.55;color:var(--ink);transition:opacity .5s ease;min-height:68px;display:flex;align-items:center;justify-content:center;text-align:center;word-break:normal;overflow-wrap:break-word;line-break:strict;}
+.diary .dzh{transition:opacity .5s ease;min-height:20px;}
+.diary .dzh{font-size:13px;color:var(--ink-faint);margin-top:9px;letter-spacing:.07em;word-break:normal;overflow-wrap:break-word;line-break:strict;}
+.diary .dline{width:42px;height:1px;background:var(--line);margin:13px auto 0;}
+.diary .dfoot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:12px;color:var(--ink-soft);flex-wrap:wrap;}
+.diary .dfoot svg{width:15px;height:15px;vertical-align:-2px;}
+.diary .dfoot .yt{color:#c4302b;} .diary .dfoot .ig{color:var(--primary);}
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);background:var(--card-2);margin-top:4px;}
+.video iframe{width:100%;height:100%;border:0;display:block;}
+.vfacade{position:absolute;inset:0;background:#1a120b center/cover no-repeat;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.vfacade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.38));}
+.vplay{position:relative;z-index:2;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;text-decoration:none;
+  background:rgba(201,111,59,.94);color:#fff;font-size:23px;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .2s ease;}
+.vplay:hover{transform:scale(1.09);}
+.vfacade.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);}
+.iglabel{position:absolute;z-index:2;top:10px;left:12px;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.05em;background:rgba(0,0,0,.28);padding:4px 11px;border-radius:999px;}
+.vopen{position:absolute;z-index:2;bottom:10px;right:12px;color:#fff;font-size:11.5px;text-decoration:none;
+  background:rgba(0,0,0,.5);padding:5px 11px;border-radius:999px;}
+.vopen:hover{background:rgba(0,0,0,.66);}
+.vthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+.video.portrait{aspect-ratio:9/16;max-width:300px;margin-left:auto;margin-right:auto;}
+.video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:9px;text-align:center;color:var(--ink-soft);padding:18px;}
+.video .ph .play{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  font-size:22px;color:#fff;background:linear-gradient(180deg,var(--accent),var(--primary));box-shadow:var(--shadow-soft);}
+.video .ph small{color:var(--ink-faint);font-size:11.5px;line-height:1.6;}
+.video .vform{display:flex;gap:8px;align-items:center;margin-top:6px;width:100%;max-width:300px;}
+.video .vform input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-family:inherit;font-size:12.5px;background:var(--card);color:var(--ink);outline:none;}
+.video .vform input:focus{border-color:var(--accent);}
+.video .vform .ph-btn{margin-top:0;white-space:nowrap;}
+.ph-btn{margin-top:6px;background:var(--cream);color:var(--deep);border:1px solid var(--line);
+  border-radius:999px;padding:8px 16px;font-family:inherit;font-weight:700;cursor:pointer;font-size:12.5px;}
+.vid-btn{position:absolute;inset:0;display:none;align-items:center;justify-content:center;border:0;
+  cursor:pointer;border-radius:inherit;font-family:inherit;color:#fff;font-size:14px;font-weight:700;
+  letter-spacing:.06em;background:rgba(42,28,18,.5);z-index:5;}
+.vid-btn:hover{background:rgba(42,28,18,.68);}
+body.edit .vid-btn{display:flex;}
+.topbar .tools{display:flex;gap:8px;align-items:center;}
+.editable{position:relative;}
+.swap-btn{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:6px;
+  border:0;cursor:pointer;border-radius:inherit;font-family:inherit;color:#fff;font-size:14px;font-weight:700;
+  letter-spacing:.06em;background:rgba(42,28,18,.5);transition:background .2s ease;z-index:5;}
+.swap-btn.small{font-size:11px;letter-spacing:.03em;}
+.swap-btn:hover{background:rgba(42,28,18,.68);}
+body.edit .swap-btn{display:flex;}
+body.edit .editable{outline:2px dashed var(--line);outline-offset:3px;}
+.editable.drop{outline:2px dashed var(--accent)!important;}
+.edit-hint{display:none;margin:8px 2px 0;font-size:12px;color:var(--ink-soft);
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 13px;box-shadow:var(--shadow-soft);}
+.edit-hint a{color:var(--primary);text-decoration:none;margin-left:6px;font-weight:700;}
+body.edit .edit-hint{display:block;}
+/* ════ V2 互動區：今日心情 / 陪陪TORA / 計數器 / 稱呼彈窗 ════ */
+/* 今日心情 */
+.mood{display:flex;align-items:center;gap:14px;margin:26px 0 6px;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:15px 18px;box-shadow:var(--shadow-soft);}
+.mood .memo{flex:0 0 60px;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;
+  font-size:28px;line-height:1;overflow:hidden;background:var(--card-2);border:2px solid var(--cream);
+  box-shadow:var(--shadow-soft);animation:moodbob 4.5s ease-in-out infinite;}
+.mood .memo img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block;}
+@keyframes moodbob{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-4px) rotate(2deg);}}
+.mood .mtxt{min-width:0;}
+.mood .ml{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-faint);}
+.mood .mtxt{min-width:0;}
+.mood .mv{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;
+  font-weight:700;font-size:17px;color:var(--ink);margin-top:3px;word-break:normal;overflow-wrap:break-word;line-break:strict;}
+.mood .mzh{font-size:12.5px;color:var(--ink-soft);margin-top:2px;letter-spacing:.03em;word-break:normal;overflow-wrap:break-word;line-break:strict;}
+
+/* 陪陪TORA */
+.pet{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;
+  padding:22px 20px 20px;box-shadow:var(--shadow);overflow:hidden;}
+.pet .fxlayer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.pet .face{position:relative;z-index:2;width:132px;height:132px;border-radius:50%;margin:0 auto 8px;
+  display:grid;place-items:center;font-size:58px;line-height:1;overflow:hidden;background:var(--card-2);
+  border:3px solid var(--cream);box-shadow:var(--shadow-soft);transition:transform .3s ease;}
+.pet .face .emo{position:relative;z-index:1;}
+.pet .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;
+  z-index:2;display:none;}
+/* 頭像裁切由 CONFIG.petFit / 調整模式即時以 inline style 套用（每張各自） */
+/* 頭像調整模式面板（只在換圖模式 body.edit 出現） */
+.fitpanel{display:none;margin-top:16px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;}
+body.edit .fitpanel{display:block;}
+.fitpanel .fittitle{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:700;font-size:13px;color:var(--ink);margin-bottom:10px;}
+.fitpanel .fittabs{display:flex;gap:6px;margin-bottom:10px;}
+.fitpanel .fittab{flex:1;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font-family:inherit;font-size:12px;padding:7px 0;border-radius:10px;}
+.fitpanel .fittab.on{background:linear-gradient(180deg,var(--accent),var(--primary));color:#fff;border-color:transparent;font-weight:700;}
+.fitpanel #fitUpload{margin:0 0 10px;}
+.fitpanel .fitrow{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12px;color:var(--ink-soft);}
+.fitpanel .fitrow span{flex:0 0 32px;}
+.fitpanel input[type=range]{flex:1;accent-color:var(--primary);}
+.fitpanel .fitval{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--deep);background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin:8px 0;word-break:break-all;}
+.pet .face video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;
+  z-index:3;display:none;}
+.pet .face.pop{animation:facepop .5s cubic-bezier(.2,.9,.3,1.4);}
+@keyframes facepop{0%{transform:scale(1);}40%{transform:scale(1.16);}100%{transform:scale(1);}}
+.pet .hello{position:relative;z-index:2;text-align:center;font-size:12px;color:var(--ink-faint);
+  letter-spacing:.05em;min-height:17px;margin-bottom:4px;}
+.pet .bubble{position:relative;z-index:2;margin:8px auto 2px;max-width:300px;min-height:120px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:14px 16px;
+  box-shadow:var(--shadow-soft);text-align:center;opacity:0;transform:translateY(6px);
+  transition:opacity .45s ease,transform .45s ease;}
+.pet .bubble.show{opacity:1;transform:translateY(0);}
+.pet .bubble::after{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(45deg);
+  width:14px;height:14px;background:var(--cream);border-left:1px solid var(--line);border-top:1px solid var(--line);}
+/* 氣泡底永遠是淺奶油色，文字固定用深咖啡色（白天/夜晚都清楚） */
+.pet .bubble .bjp{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;
+  font-size:15px;line-height:1.6;color:#5A4632;word-break:normal;overflow-wrap:break-word;line-break:strict;}
+.pet .bubble .bzh{font-size:13px;line-height:1.55;color:#8A6A4B;margin-top:5px;letter-spacing:.03em;
+  word-break:normal;overflow-wrap:break-word;line-break:strict;}
+.pet .acts{position:relative;z-index:2;display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.pet .act{display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid var(--line);
+  background:var(--card-2);color:var(--deep);font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;
+  font-weight:700;font-size:13px;padding:10px 15px;border-radius:999px;box-shadow:var(--shadow-soft);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;}
+.pet .act:hover,.pet .act:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow);outline:none;}
+.pet .act:active{transform:translateY(0) scale(.96);}
+.pet .act .ae{font-size:16px;line-height:1;}
+.fxbit{position:absolute;bottom:64px;font-size:22px;line-height:1;opacity:0;will-change:transform,opacity;
+  animation:fxrise 1.5s ease-out forwards;}
+@keyframes fxrise{0%{opacity:0;transform:translateY(10px) scale(.6);}
+  18%{opacity:1;}100%{opacity:0;transform:translateY(-120px) scale(1.15);}}
+
+/* 計數器 */
+.tally{display:flex;justify-content:center;gap:6px;margin-top:18px;}
+.tally .tcell{flex:1;max-width:96px;text-align:center;background:var(--card-2);border:1px solid var(--line);
+  border-radius:16px;padding:11px 4px 9px;box-shadow:var(--shadow-soft);}
+.tally .te{font-size:17px;line-height:1;}
+.tally .tn{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:19px;
+  color:var(--primary);margin-top:4px;transition:transform .3s ease;}
+.tally .tn.bump{animation:tbump .4s ease;}
+@keyframes tbump{0%{transform:scale(1);}45%{transform:scale(1.22);}100%{transform:scale(1);}}
+.tally .tl{font-size:10.5px;color:var(--ink-faint);margin-top:2px;letter-spacing:.04em;}
+.tallysum{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:12px;letter-spacing:.04em;}
+.tallysum b{color:var(--deep);font-weight:700;}
+
+/* 稱呼彈窗 */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  background:rgba(42,28,18,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:24px;}
+.modal.show{display:flex;animation:fadein .3s ease;}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:26px;
+  padding:26px 22px 22px;max-width:340px;width:100%;box-shadow:var(--shadow);text-align:center;
+  animation:rise-in .35s cubic-bezier(.2,.9,.3,1.2);}
+@keyframes rise-in{from{opacity:0;transform:translateY(18px) scale(.96);}to{opacity:1;transform:none;}}
+.modal .mface{font-size:40px;line-height:1;}
+.modal .mq{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;
+  font-size:16px;color:var(--ink);margin:12px 0 2px;}
+.modal .mqzh{font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;}
+.modal .opts{display:flex;flex-direction:column;gap:9px;}
+.modal .opt{display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;
+  background:var(--card-2);border:1px solid var(--line);border-radius:15px;padding:12px 15px;
+  font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;
+  font-weight:700;font-size:14.5px;color:var(--deep);box-shadow:var(--shadow-soft);
+  transition:transform .2s ease,box-shadow .2s ease;}
+.modal .opt:hover,.modal .opt:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow);outline:none;}
+.modal .opt .oe{font-size:19px;line-height:1;}
+.modal .opt.dice{background:linear-gradient(180deg,var(--accent),var(--primary));color:#fff;border-color:transparent;justify-content:center;}
+
+/* 🔑 今日密語 */
+.secret{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow-soft);margin-top:6px;}
+.secret .shead{display:flex;align-items:center;gap:8px;font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:700;font-size:15.5px;color:var(--ink);}
+.secret .ssub{font-size:12px;color:var(--ink-faint);margin:5px 0 13px;letter-spacing:.03em;line-height:1.6;}
+.secret .sform{display:flex;gap:8px;}
+.secret input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-family:inherit;font-size:13.5px;background:var(--card-2);color:var(--ink);outline:none;}
+.secret input:focus{border-color:var(--accent);}
+.secret .sbtn{white-space:nowrap;border:0;cursor:pointer;border-radius:999px;padding:10px 17px;font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(180deg,var(--accent),var(--primary));box-shadow:var(--shadow-soft);transition:transform .2s ease,filter .2s ease;}
+.secret .sbtn:hover{transform:translateY(-1px);filter:saturate(1.08);}
+.secret .smsg{font-size:12.5px;margin-top:11px;min-height:16px;color:var(--ink-soft);text-align:center;letter-spacing:.02em;}
+.secret .sreveal{display:none;margin-top:12px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center;}
+.secret .sreveal.show{display:block;animation:rise-in .4s cubic-bezier(.2,.9,.3,1.2);}
+.secret .sreveal .rjp{font-family:"Shippori Mincho",serif;font-size:16px;line-height:1.55;color:#5A4632;}
+.secret .sreveal .rzh{font-size:12.5px;color:#8A6A4B;margin-top:6px;letter-spacing:.03em;}
+
+/* 🏠 TORA小鎮 */
+.town{cursor:pointer;margin-bottom:13px;}
+.town .ic{animation:townglow 2.8s ease-in-out infinite;}
+@keyframes townglow{0%,100%{box-shadow:var(--shadow-soft);}50%{box-shadow:0 0 16px 3px var(--glow);}}
+.town .ic .emo{animation:townbreathe 2.8s ease-in-out infinite;}
+@keyframes townbreathe{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+#townModal .box{position:relative;overflow:hidden;}
+.townfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5;}
+.coinbox{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px;}
+.coinnum{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:14px;color:var(--ink);display:flex;align-items:baseline;gap:6px;}
+.coinnum b{font-size:25px;font-weight:600;color:var(--primary);display:inline-block;}
+.coinnum b.bump{animation:tbump .4s ease;}
+.coinlbl{font-size:12px;color:var(--ink-faint);}
+#coinGive{margin-top:0;}
+.rooms{display:flex;flex-direction:column;gap:9px;margin-top:18px;text-align:left;}
+.room{display:flex;align-items:center;gap:9px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:9px 12px;}
+.room.locked{opacity:.7;}
+.room .re{font-size:18px;line-height:1;flex:0 0 auto;}
+.room .rl{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:700;font-size:13px;color:var(--ink);flex:0 0 60px;}
+.room .rbar{flex:1;height:7px;border-radius:999px;background:var(--line);overflow:hidden;}
+.room .rfill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--primary));transition:width .6s ease;}
+.room .rstat{flex:0 0 auto;font-size:11px;color:var(--ink-soft);white-space:nowrap;min-width:52px;text-align:right;}
+.room{cursor:pointer;}
+.room.unlocked .rstat{color:var(--primary);font-weight:700;}
+.wallet{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:14px;color:var(--ink);display:flex;justify-content:center;align-items:baseline;gap:6px;margin:8px 0 16px;flex-wrap:wrap;}
+.wallet b{font-size:24px;font-weight:600;color:var(--primary);}
+.storypanel{display:none;margin-top:14px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center;}
+.storypanel.show{display:block;animation:rise-in .4s cubic-bezier(.2,.9,.3,1.2);}
+.storypanel .stjp{font-family:"Shippori Mincho",serif;font-size:16px;line-height:1.6;color:#5A4632;}
+.storypanel .stzh{font-size:12.5px;color:#8A6A4B;margin-top:6px;line-height:1.6;}
+.townsay{min-height:48px;margin:2px 0 14px;text-align:center;opacity:0;transition:opacity .45s ease;}
+.townsay.show{opacity:1;}
+.townsay .sc{font-size:20px;line-height:1;}
+.townsay .st{font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-size:13.5px;color:var(--deep);margin-top:4px;line-height:1.55;word-break:normal;overflow-wrap:break-word;line-break:strict;}
+.cointoast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(10px);z-index:80;
+  background:var(--deep);color:#fff;font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;
+  font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;}
+.cointoast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* 🎬 黑面森林的朋友們・猜猜看 */
+.forestcard{cursor:pointer;}
+.forestbox{max-width:380px;}
+.forestgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;}
+.fslot{position:relative;aspect-ratio:1/1;border-radius:18px;background:var(--card-2);border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-soft);transition:transform .2s ease;}
+.fslot:hover{transform:translateY(-2px);}
+.fslot .sil{position:absolute;inset:0;display:grid;place-items:center;}
+.fslot .blob{width:62%;height:62%;border-radius:50% 50% 46% 46%/62% 62% 40% 40%;
+  background:linear-gradient(180deg,var(--deep),var(--primary));opacity:.16;}
+.fslot .blob::before,.fslot .blob::after{content:"";position:absolute;top:-12%;width:30%;height:34%;
+  background:inherit;border-radius:50%;}
+.fslot .blob::before{left:8%;transform:rotate(-18deg);}
+.fslot .blob::after{right:8%;transform:rotate(18deg);}
+.fslot .q{position:relative;z-index:2;font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-weight:600;
+  font-size:30px;color:var(--ink-faint);}
+.fslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%;}
+/* 角色剪影：用 mask 把角色圖填成單色；--deep 會隨日/夜自動切換明暗，淺底深底都看得清 */
+.fslot .silimg{position:absolute;inset:12%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:contain;mask-size:contain;
+  background:var(--deep);opacity:.82;}
+.forestdex{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:13px;color:var(--ink);text-align:center;margin-top:16px;}
+.forestdex b{font-size:18px;font-weight:600;color:var(--primary);}
+.fslot.wiggle{animation:fwiggle .5s ease;}
+@keyframes fwiggle{0%,100%{transform:none;}25%{transform:rotate(-5deg) scale(1.03);}75%{transform:rotate(5deg) scale(1.03);}}
+.foresthint{font-size:11.5px;color:var(--ink-faint);margin-top:16px;letter-spacing:.04em;}
+
+/* 🐟 貼圖票選 */
+.votebox{max-width:360px;}
+.votelist{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+.vrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card-2);border:1px solid var(--line);border-radius:15px;padding:11px 13px;
+  box-shadow:var(--shadow-soft);transition:transform .15s ease,box-shadow .2s ease;font-family:inherit;}
+.vrow:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.vrow:active{transform:scale(.98);}
+.vrow .ve{font-size:20px;line-height:1;flex:0 0 auto;}
+.vrow .vmeta{flex:0 0 76px;min-width:0;}
+.vrow .vl{display:block;font-family:"Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","Yu Gothic",sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);}
+.vrow .vs{display:block;font-size:10.5px;color:var(--ink-faint);margin-top:1px;}
+.vrow .vbar{flex:1;height:8px;border-radius:999px;background:var(--line);overflow:hidden;}
+.vrow .vfill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--primary));transition:width .5s ease;}
+.vrow .vn{flex:0 0 auto;font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:14px;color:var(--primary);min-width:34px;text-align:right;}
+
+/* 🔔 敲碗彈窗 */
+#wishModal .box{position:relative;overflow:hidden;}
+.wishnum{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:14px;color:var(--ink);display:flex;justify-content:center;align-items:baseline;gap:6px;margin:14px 0 14px;}
+.wishnum b{font-size:24px;font-weight:600;color:var(--primary);}
+#wishBtn{margin-top:0;display:inline-flex;}
+#wishBtn.done{opacity:.6;filter:saturate(.5);cursor:default;}
+#wishSay{min-height:0;margin:12px 0 0;}
+#voteSay{min-height:0;margin:14px 0 0;}
+
+@media (max-width:380px){ .name{font-size:30px;} .portrait{border-radius:26px;} .tally .tn{font-size:17px;} }
+@media (prefers-reduced-motion:reduce){ *{animation:none !important;} }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="orb"></div><div class="stars"></div><div class="motes" id="motes"></div>
+</div>
+
+<main class="wrap">
+
+  <div class="topbar">
+    <span class="brand">TORA</span>
+    <span class="tools">
+      <span class="toggle" id="editToggle" role="button" tabindex="0" hidden>
+        <span class="ico">✎</span><span id="editTxt">換圖</span>
+      </span>
+      <span class="toggle" id="themeToggle" role="button" tabindex="0">
+        <span class="ico" id="themeIco">🌙</span><span id="themeTxt">夜の部屋</span>
+      </span>
+    </span>
+  </div>
+  <div class="edit-hint" id="editHint">換圖模式：點任一張圖（或把圖片拖進來）換成你自己的圖，會自動記住。<a href="#" id="resetAll">全部還原預設</a></div>
+  <input type="file" id="imgFile" accept="image/*" style="display:none" />
+
+  <section class="hero">
+    <span class="status"><span class="dot"></span><span id="statusTxt">配信中・直播陪你</span></span>
+    <div class="portrait editable" data-slot="hero">
+      <img id="heroImg" alt="TORA — 努力生活的溫柔打工貓" />
+      <button class="swap-btn" data-slot="hero" type="button"><span id="heroSwapLabel">＋ 換白天圖</span></button>
+    </div>
+    <h1 class="name">TORA<span class="kanji">茶虎・とら</span></h1>
+    <p class="tagline-jp" id="tagJp">今夜もここにいるよ。</p>
+    <p class="tagline-zh" id="tagZh">今晚，也在這裡陪你。</p>
+    <p class="greet" id="greet">いま、海風巷の小さな部屋。Warm Harbor City</p>
+  </section>
+
+  <div class="whisper">
+    <div class="pic editable" data-slot="whisper"><img id="whisperPic" alt="TORA" /><button class="swap-btn small" data-slot="whisper" type="button">換圖</button></div>
+    <div class="txt"><div class="line" id="whisperLine"></div></div>
+  </div>
+
+  <!-- ═══ 今日心情 ═══ -->
+  <div class="mood">
+    <div class="memo" id="moodEmo"><img id="moodImg" alt="今日心情"></div>
+    <div class="mtxt">
+      <div class="ml">今日の気分 ・ 今日心情</div>
+      <div class="mv" id="moodJp">アルバイト・モード</div>
+      <div class="mzh" id="moodZh">打工模式啟動中</div>
+    </div>
+  </div>
+
+  <!-- ═══ 陪陪TORA ═══ -->
+  <div class="sec-label"><span>🐾 ちょっと、そばに ・ 陪陪 TORA</span></div>
+  <section class="pet">
+    <div class="fxlayer" id="fxLayer" aria-hidden="true"></div>
+    <div class="face" id="petFace"><span class="emo" id="petFaceEmo">😊</span><img id="petFaceImg" alt="TORA"><video id="petFaceVid" muted playsinline preload="none"></video></div>
+    <div class="hello" id="petHello"></div>
+    <div class="bubble" id="petBubble">
+      <div class="bjp" id="bubbleJp"></div>
+      <div class="bzh" id="bubbleZh"></div>
+    </div>
+    <div class="acts">
+      <button class="act" type="button" data-act="cheer"><span class="ae">❤️</span>為TORA加油</button>
+      <button class="act" type="button" data-act="coffee"><span class="ae">☕</span>請喝咖啡</button>
+      <button class="act" type="button" data-act="cake"><span class="ae">🍰</span>請吃蛋糕</button>
+    </div>
+
+    <!-- 社群陪伴計數器（本機版） -->
+    <div class="tally">
+      <div class="tcell"><div class="te">❤️</div><div class="tn" id="tnCheer">0</div><div class="tl">加油</div></div>
+      <div class="tcell"><div class="te">☕</div><div class="tn" id="tnCoffee">0</div><div class="tl">咖啡</div></div>
+      <div class="tcell"><div class="te">🍰</div><div class="tn" id="tnCake">0</div><div class="tl">蛋糕</div></div>
+    </div>
+    <div class="tallysum">今天共有 <b id="tnSum">0</b> 位朋友陪伴 TORA</div>
+
+    <!-- 頭像調整模式（網址加 ?edit=1 並開啟換圖模式才會出現） -->
+    <div class="fitpanel" id="fitPanel">
+      <div class="fittitle">🐱 頭像調整（可上傳＋裁切）</div>
+      <div class="fittabs" id="fitTabs">
+        <button class="fittab on" data-face="idle" type="button">待機</button>
+        <button class="fittab" data-face="cheer" type="button">加油</button>
+        <button class="fittab" data-face="coffee" type="button">咖啡</button>
+        <button class="fittab" data-face="cake" type="button">蛋糕</button>
+      </div>
+      <button class="ph-btn" id="fitUpload" type="button">⬆ 上傳這張圖</button>
+      <div class="fitrow"><span>縮放</span><input type="range" id="fitZoom" min="1" max="4" step="0.05"></div>
+      <div class="fitrow"><span>左右</span><input type="range" id="fitX" min="0" max="100" step="1"></div>
+      <div class="fitrow"><span>上下</span><input type="range" id="fitY" min="0" max="100" step="1"></div>
+      <div class="fitval" id="fitVal"></div>
+      <button class="ph-btn" id="fitReset" type="button">還原這張</button>
+    </div>
+  </section>
+
+  <div class="sec-label"><span>今日の日誌 ・ 今天的 TORA</span></div>
+  <div class="diary editable" data-slot="diary">
+    <span class="tape l"></span><span class="tape r"></span>
+    <div class="dhead"><span class="ddate" id="diaryDate">5 / 26</span><span class="dwd" id="diaryWd">火曜日</span><span class="dcat" id="diaryCat">🥹 溫暖小事</span></div>
+    <div class="dpic">
+      <img id="diaryImg" alt="今日の TORA" />
+      <button class="swap-btn" data-slot="diary" type="button">＋ 換今日の圖</button>
+    </div>
+    <div class="dquote">
+      <div class="djp" id="diaryJp">朝の光で、そっと伸びを。</div>
+      <div class="dzh" id="diaryZh">迎著晨光，輕輕伸個懶腰。</div>
+      <div class="dline"></div>
+      <div class="dfoot">
+        <span class="yt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></svg></span>TORAのまったり日記
+        <span style="opacity:.45">・</span>
+        <span class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>cutetora99
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 🔑 今日密語（CONFIG.showSecret=false 時整區隱藏，之後要送禮物再開）═══ -->
+  <div class="sec-label" id="secretLabel"><span>🔑 ひみつの合言葉 ・ 今日密語</span></div>
+  <div class="secret" id="secretBox">
+    <div class="shead">🎁 今日密語</div>
+    <div class="ssub">在 IG 影片裡找到今天的暗號，輸進來看看 TORA 偷偷留了什麼。</div>
+    <div class="sform">
+      <input id="secretInput" type="text" placeholder="輸入今天的暗號…" autocomplete="off" autocapitalize="characters">
+      <button class="sbtn" id="secretBtn" type="button">解鎖</button>
+    </div>
+    <div class="smsg" id="secretMsg"></div>
+    <div class="sreveal" id="secretReveal">
+      <div class="rjp" id="secretJp"></div>
+      <div class="rzh" id="secretZh"></div>
+    </div>
+  </div>
+
+  <div class="sec-label"><span>▶ 最新の動画 ・ 最新影片</span></div>
+  <div class="video" id="videoBox"></div>
+
+  <div class="sec-label"><span>いま、会える場所 ・ 現在</span></div>
+  <nav class="links" id="liveLinks"></nav>
+
+  <div class="sec-label"><span>ちょっとずつ、育っていく町 ・ 小鎮正在慢慢長大</span></div>
+  <div class="card town" id="townOpen" role="button" tabindex="0">
+    <span class="ic"><span class="emo">🏠</span></span>
+    <span class="meta"><span class="t">TORA小鎮</span><span class="s">TORAの町・こつこつ建設中・進來看看</span></span>
+    <span class="pill">建設中</span>
+  </div>
+  <nav class="links" id="soonLinks"></nav>
+
+  <section class="cta">
+    <div class="heart editable" data-slot="heart"><img id="heartImg" alt="TORA 比愛心" /><button class="swap-btn small" data-slot="heart" type="button">換圖</button></div>
+    <p class="jp">もしよかったら…フォローしてくれる？</p>
+    <p class="zh">如果你也喜歡的話…可以追蹤 TORA 嗎？這樣我會很開心…</p>
+    <a id="ctaBtn" href="#live" >TORAの日記を見に行く <span>♡</span></a>
+  </section>
+
+  <section class="contact" id="contactBox" style="display:none">
+    <span class="ct-jp">お仕事・コラボのご相談</span>
+    <a class="ct-btn" id="contactBtn" href="#"><span>✉</span> 合作洽談・來信聊聊</a>
+  </section>
+
+  <footer class="foot">
+    <div class="nav" id="footLine">ゆっくりでいい。慢慢來，也沒關係。</div>
+    <div class="ip">
+      <span id="copy">© 2026 TORA ・《黑面森林的朋友們》</span><br>
+      努力生活的溫柔打工貓 🐟<br>
+      <span class="tiny">角色・插畫・內容版權所有，未經授權請勿轉載或商業使用。<br>Character &amp; artwork © 茶虎貓 TORA. All rights reserved.</span>
+    </div>
+  </footer>
+
+</main>
+
+<!-- ═══ 稱呼系統彈窗（首次互動才出現） ═══ -->
+<div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameQ">
+  <div class="box">
+    <div class="mface">🐱</div>
+    <p class="mq" id="nameQ">TORA、なんて呼べばいい？</p>
+    <p class="mqzh">TORA 還不知道怎麼稱呼你呢。</p>
+    <div class="opts" id="nameOpts">
+      <button class="opt" type="button" data-name="咖啡朋友"><span class="oe">☕</span>咖啡朋友</button>
+      <button class="opt" type="button" data-name="甜點夥伴"><span class="oe">🍰</span>甜點夥伴</button>
+      <button class="opt" type="button" data-name="小魚乾隊長"><span class="oe">🐟</span>小魚乾隊長</button>
+      <button class="opt" type="button" data-name="散步夥伴"><span class="oe">🌧</span>散步夥伴</button>
+      <button class="opt dice" type="button" data-name="__random__"><span class="oe">🎲</span>讓 TORA 決定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 🏠 TORA小鎮 彈窗 ═══ -->
+<div class="modal" id="townModal" role="dialog" aria-modal="true" aria-labelledby="townQ">
+  <div class="box">
+    <div class="townfx" id="townFx" aria-hidden="true"></div>
+    <div class="mface">🏠</div>
+    <p class="mq" id="townQ">TORAの町、建設中。</p>
+    <p class="mqzh">用你存的金幣，幫 TORA 一點一點蓋起小鎮。<br>蓋好一處，就多一個能一起待著的地方。</p>
+    <div class="wallet">你的金幣 🪙 <b id="walletNum">0</b> <span class="coinlbl">枚・點項目投入</span></div>
+    <div class="townsay" id="townSay" aria-live="polite"></div>
+    <div class="rooms" id="townRooms"></div>
+    <div class="storypanel" id="storyPanel"></div>
+    <p class="foresthint">每天回來簽到、陪陪 TORA，就會有金幣可以投入 🐾</p>
+  </div>
+</div>
+
+<!-- ═══ 🎬 黑面森林的朋友們・猜猜看頁面 ═══ -->
+<div class="modal" id="forestModal" role="dialog" aria-modal="true" aria-labelledby="forestQ">
+  <div class="box forestbox">
+    <div class="mface">🎬</div>
+    <p class="mq" id="forestQ">黒面森林の仲間たち。</p>
+    <div class="townsay" id="forestSay"></div>
+    <div class="forestgrid" id="forestGrid"></div>
+    <div class="forestdex" id="forestDex"></div>
+    <div class="townsay show" id="forestHint"><div class="st">🐱 我答應過他們，要先保密。</div></div>
+  </div>
+</div>
+
+<!-- ═══ 🐟 貼圖第一彈・票選頁面 ═══ -->
+<div class="modal" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="voteQ">
+  <div class="box votebox">
+    <div class="mface">🐟</div>
+    <p class="mq" id="voteQ">どの系がいい？</p>
+    <p class="mqzh">貼圖第一彈，你想要哪一系？<br>投票衝人氣，最多票的先做！</p>
+    <div class="votelist" id="voteList"></div>
+    <div class="townsay" id="voteSay"></div>
+    <p class="foresthint">想投幾票都可以，幫最愛的那一系衝一波 🐾</p>
+  </div>
+</div>
+
+<!-- ═══ 🔔 企劃中・敲碗彈窗（Discord／周邊共用） ═══ -->
+<div class="modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishJp">
+  <div class="box">
+    <div class="townfx" id="wishFx" aria-hidden="true"></div>
+    <div class="mface" id="wishFace">💬</div>
+    <p class="mq" id="wishJp">企劃中。</p>
+    <p class="mqzh" id="wishZh"></p>
+    <div class="wishnum" id="wishNum">—</div>
+    <button class="opt dice" id="wishBtn" type="button"><span class="oe">❤️</span>我想要・敲碗</button>
+    <div class="townsay" id="wishSay"></div>
+    <p class="foresthint" id="wishFoot">敲碗越多，TORA 越快做給你 🐾</p>
+  </div>
+</div>
+
+<!-- 🪙 金幣提示 toast -->
+<div id="coinToast" class="cointoast" aria-hidden="true"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   業主專用：開啟 ?edit=1 才會顯示「換圖」按鈕
+   一般訪客看不到此功能。網址：https://cutetora99.netlify.app/?edit=1
+   ════════════════════════════════════════════════════════════ */
+if (new URLSearchParams(location.search).has('edit')) {
+  const t = document.getElementById('editToggle');
+  if (t) t.hidden = false;
+}
+
+/* ════════════════════════════════════════════════════════════
+   ★★★ CONFIG：你要改的就這一塊（檔名都已英文化） ★★★
+   ════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  img:{
+    heroDay:   "網頁圖/hero-day.png",    // 白天主視覺（揮手招呼）
+    heroNight: "網頁圖/hero-night.png",  // 夜晚主視覺（睡衣星空陪伴）
+    whisper:   "網頁圖/whisper.png",     // 呢喃小頭像（瞇眼笑捧零食）
+    heart:     "網頁圖/heart.png",       // CTA 比愛心
+    diary: [
+      "網頁圖/diary-1.png", "網頁圖/diary-2.png", "網頁圖/diary-3.png",
+      "網頁圖/diary-4.png", "網頁圖/diary-5.png", "網頁圖/diary-7.png"
+    ],
+    // ↑ 預設後備圖（哪一類沒放圖時才會用到）。只列實際存在的檔（diary-6/8/9/10 已改名成分類圖）
+    // 圖片分 5 類：當天金句屬於某類時，就輪播「該類」的圖；該類留空＝用上面 10 張
+    // 之後分類補圖：把檔名丟進對應類別，例 cafe:["網頁圖/cafe-1.png","網頁圖/cafe-2.png"]
+    diaryByCat:{
+      cafe:[ // ☕ 咖啡店
+        "網頁圖/cafe-1.png","網頁圖/cafe-2.png","網頁圖/cafe-3.png","網頁圖/cafe-4.png","網頁圖/cafe-5.png","網頁圖/cafe-6.png"
+      ],
+      diner:[ // 🍰 食堂（檔名是 dinner，雙 n）
+        "網頁圖/dinner-1.png","網頁圖/dinner-2.png","網頁圖/dinner-3.png","網頁圖/dinner-4.png","網頁圖/dinner-5.png",
+        "網頁圖/dinner-6.png","網頁圖/dinner-7.png","網頁圖/dinner-8.png","網頁圖/dinner-9.png","網頁圖/dinner-10.png"
+      ],
+      rain:[ // 🌧 雨天
+        "網頁圖/rain-1.png","網頁圖/rain-2.png","網頁圖/rain-3.png"
+      ],
+      work:[ // 😪 打工
+        "網頁圖/work-1.png","網頁圖/work-2.png","網頁圖/work-3.png","網頁圖/work-4.png","網頁圖/work-5.png",
+        "網頁圖/work-6.png","網頁圖/work-7.png","網頁圖/work-8.png","網頁圖/work-9.png","網頁圖/work-10.png"
+      ],
+      warm:[ // 🥹 溫暖小事
+        "網頁圖/warm-1.png","網頁圖/warm-2.png","網頁圖/warm-3.png","網頁圖/warm-4.png","網頁圖/warm-5.png",
+        "網頁圖/warm-6.png","網頁圖/warm-7.png","網頁圖/warm-8.png","網頁圖/warm-9.png","網頁圖/warm-10.png"
+      ]
+    }
+  },
+  video:"https://www.youtube.com/playlist?list=PLv6oqjGYBJRhwhnTF4oc2HxfYfHxG7cQ3",  // TORA最新影片 播放清單；之後在 YouTube 上加新片到此清單，首頁自動跟著播最新
+  videoVertical:true,
+  // 🐱 陪陪TORA 四張頭像裁切：x左右 / y上下 (0~100) / zoom縮放。用「頭像調整模式」拉滑桿微調後，把數值貼回這裡即對全站生效
+  petFit:{
+    idle:  {x:50, y:44, zoom:1.9},
+    cheer: {x:50, y:44, zoom:1.9},
+    coffee:{x:50, y:44, zoom:1.9},
+    cake:  {x:50, y:44, zoom:1.9}
+  },
+  email:"albeechu223@gmail.com",
+  // 🔑 今日密語：要開放時改成 true（目前先隱藏，等有禮物要送再開）
+  showSecret:false,
+  // 🪙 TORA小鎮金幣：填入 Supabase 後變「全站共享」；留空＝本機版（每台各自累積）
+  supabase:{ url:"https://zjgdfshkswjhpekenrft.supabase.co", anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqZ2Rmc2hrc3dqaHBla2VucmZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxMzI2NjQsImV4cCI6MjA5NTcwODY2NH0.g7rUBWt3Gw48pqJwIVK7-uHRrk9rfh2aouuktZFXCmw" },
+  // 各房間存錢目標（金幣數），達標即開放
+  // 🪙 TORA小鎮建設項目：cost＝全站共同存到多少金幣才蓋好；story＝蓋好解鎖的小故事
+  townRooms:[
+    {key:"lamp",   emo:"🏮", label:"小路燈",   cost:300,  say:["先點一盞燈，夜裡就不那麼黑了。","有光的地方，回家的路就看得見。","天黑了也別怕，這裡有燈。"],
+      story:{jp:'ちいさな街灯が、ともりました。\n夜でも、ここまで来られるように。', zh:'小小的路燈，亮起來了。\n就算天黑，也找得到回來的路。'}},
+    {key:"mailbox",emo:"📮", label:"小信箱",   cost:800,  say:["想說的話，慢慢寫就好。","信箱裝好了，等你哪天寄點什麼來。","就算只是一句早安，我也會很開心。"],
+      story:{jp:'ポストを、たてました。\nいつか、きみの手紙がとどきますように。', zh:'信箱，立好了。\n希望有一天，能收到你的信。'}},
+    {key:"path",   emo:"🌳", label:"散步小路", cost:1500, say:["散步的時候，我會想到你的。","等小路鋪好，慢慢走、不趕時間。","風很舒服的話，就一起多走幾步吧。"],
+      story:{jp:'ちいさな散歩道が、できたよ。\nこんど、いっしょに歩こうね。', zh:'小小的散步道，鋪好了。\n下次，一起走走吧。'}},
+    {key:"room",   emo:"🏠", label:"小房間",   cost:3000, say:["等房間蓋好，留一個靠窗的位置給你。","有了房間，就有可以一起發呆的地方了。","燈會留一盞，等你回來。"],
+      story:{jp:'やっと、ひとつぶんの部屋。\nきみが来たら、あったかいお茶をいれるね。', zh:'終於有了一個小房間。\n你來的時候，我來泡杯熱茶。'}},
+    {key:"kitchen",emo:"🍳", label:"小廚房",   cost:6000, say:["以後做蛋糕給你吃。","廚房好了，想吃什麼都跟我說。","熱熱的東西，分你一半。"],
+      story:{jp:'小さな台所が、できました。\nこんどはぼくが、ごはんをつくる番。', zh:'小廚房蓋好了。\n這次，換我做飯給你吃。'}},
+    {key:"cafe",   emo:"☕", label:"咖啡店",   cost:10000, say:["第一杯咖啡請你喝。","最靠窗的位子，先幫你留著。","想坐多久都可以，不用急著走。"],
+      story:{jp:'ちいさな喫茶店、ひらきました。\nいちばん窓ぎわの席は、きみのために。', zh:'小小的咖啡店，開張了。\n最靠窗的位子，留給你。'}}
+  ],
+  // 🎬 黑面森林的朋友們・神秘剩影：放角色圖＝以「剪影」顯示（神秘、未揭曉）；
+  // 想正式揭曉某隻＝該筆加 reveal:true（彩色現身、圖鑑 +1）；留空的格子顯示「？」
+  // 圖請存成透明背景 PNG，放進 網頁圖\ 資料夾，檔名 friend-1.png ～ friend-6.png
+  forestFriends:[
+    {img:"網頁圖/friend-1.png"}                  // 01 黑柴（已去背）
+    // ↓ 去背完成後，把對應這隻的那行前面的 // 拿掉就會以剪影現身
+    // ,{img:"網頁圖/friend-2.png", name:"Nina"}   // 02
+    // ,{img:"網頁圖/friend-3.png", name:"Hana"}   // 03
+    // ,{img:"網頁圖/friend-4.png", name:"Jeff"}   // 04
+    // ,{img:"網頁圖/friend-5.png", name:"Jerry"}  // 05
+    // ,{img:"網頁圖/friend-6.png", name:"Jimmy"}  // 06
+  ],
+  forestTotal:6,   // 圖鑑總數；只有 reveal:true 的會算進「已揭曉」，剪影與「？」都算未揭曉
+  // 🎬 猜猜看頁面・TORA 的三句話（自動輪播）
+  forestSay:[
+    "我好像見過他們。\n不過名字想不起來了。",
+    "他們偶爾會出現在森林裡。\n不過現在還不能告訴你。",
+    "等時機到了，\n再介紹你們認識。",
+    "等小鎮慢慢蓋起來，\n你就會慢慢認識他們了。",
+    "有些朋友，\n會在未來的小鎮裡出現。",
+    "等散步的路蓋好，\n說不定就會遇見誰呢。"
+  ],
+  // 🐟 貼圖第一彈・票選系別（key 要跟 Supabase 白名單一致：work/mood/life/heal）
+  stickerVote:[
+    {key:"work", emo:"💼", label:"職場系", sub:"打工人的共鳴", say:"那我要多準備幾個「收到兒」。"},
+    {key:"mood", emo:"🥹", label:"心情系", sub:"今天的情緒",   say:"心情的事，慢慢說，我都在聽。"},
+    {key:"life", emo:"🍵", label:"生活系", sub:"日常小事",     say:"原來你喜歡慢慢過日子呀。我也是。"},
+    {key:"heal", emo:"🌙", label:"療癒系", sub:"深夜的安慰",   say:"希望累的時候，可以陪陪你。"}
+  ],
+  live:[
+    {key:"youtube", t:"YouTube", s:"TORAのまったり日記・每天的小日子",
+     href:"https://www.youtube.com/@cutetora-168"},
+    {key:"instagram", t:"Instagram", s:"@cutetora99・日常的小幸福",
+     href:"https://www.instagram.com/cutetora99"},
+    {key:"threads", t:"Threads", s:"深夜の独り言・厭世療癒碎念",
+     href:"https://www.threads.net/@cutetora99"}
+  ],
+  soon:[
+    {emo:"🌲", t:"黑面森林的朋友們", s:"アニメ制作中・誰がいるかな？猜猜看", tag:"故事進行中", action:"forest"},
+    {emo:"🐟", t:"貼圖商店", s:"第一彈出哪一系？來投票！", tag:"募集中", action:"vote"},
+    {emo:"💬", t:"Discord 小部屋", s:"晚上來聊聊天・等待鄰居入住", tag:"募集中", action:"wish", wishKey:"discord",
+      modalJp:"TORAの小部屋、ひらく？", modalZh:"TORA 想開一個大家一起窩著的小房間。<br>想來坐坐的話，按一下，人湊滿就開！",
+      countEmo:"🏠", countLabel:"小房間居民募集", target:100, btnEmo:"☕", btn:"我也想來坐坐",
+      once:true, doneBtn:"你已經坐進來了", say:"謝謝你。\n等房間蓋好，\n晚上一起聊天吧。",
+      footHint:"等大家都來了，就把小房間打開。"},
+    {emo:"🧸", t:"周邊商品", s:"把TORA帶回家・募集中", tag:"募集中", action:"wish", wishKey:"goods",
+      modalJp:"グッズ、ほしい？", modalZh:"有一天，我想做自己的小娃娃。<br>如果真的有人想帶我回家，我會很開心。",
+      countEmo:"🧸", countLabel:"等待中的朋友", unit:"位", btnEmo:"🏠", btn:"我想帶你回家",
+      once:true, doneEmo:"☕", doneBtn:"等你準備好", say:"真的嗎？\n那我要努力一點了。",
+      footHint:"希望有一天，能坐在你的書桌上。"}
+  ]
+};
+
+const ICONS = {
+  youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  threads:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 11.3c-.1 0-.2-.1-.3-.1-.2-3-1.8-4.7-4.5-4.7-1.6 0-3 .7-3.8 2l1.4 1c.6-.9 1.5-1.1 2.4-1.1 1.5 0 2.3.9 2.4 2.4-.6-.1-1.2-.2-1.9-.1-2 .1-3.5 1.3-3.4 3 .1 1.6 1.5 2.6 3.1 2.5 1.6-.1 2.7-1 3.1-2.6.6.4 1 .9 1.2 1.5.4 1 .4 2.6-1.1 4-1.2 1.2-2.7 1.7-4.9 1.7-2.4 0-4.2-.8-5.4-2.3C3.6 17.4 3 15.3 3 12.5s.6-4.9 1.6-6.2C5.8 4.8 7.6 4 10 4c2.4 0 4.2.8 5.4 2.3.6.7 1 1.6 1.3 2.6l1.9-.5c-.3-1.3-.9-2.4-1.7-3.4C15.4 3.1 13 2 10 2 7 2 4.6 3.1 3.1 5.1 1.7 6.9 1 9.4 1 12.5s.7 5.6 2.1 7.4C4.6 21.9 7 23 10 23h.1c2.6 0 4.5-.7 6.1-2.2 2.1-2 2-4.6 1.5-5.9-.4-1-1.2-1.9-2.2-2.6Zm-3.6 4.4c-.9.1-1.4-.4-1.4-.9 0-.6.7-1 1.6-1.1h.5c.5 0 .9 0 1.3.1-.1 1.2-.8 1.8-2 1.8Z"/></svg>'
+};
+
+function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild;}
+const live=document.getElementById('liveLinks');
+CONFIG.live.forEach(l=>{
+  const icon = ICONS[l.key] ? `<span class="ic">${ICONS[l.key]}</span>` : `<span class="ic"><span class="emo">🔗</span></span>`;
+  live.appendChild(el(`<a class="card" href="${l.href}" target="_blank" rel="noopener">${icon}<span class="meta"><span class="t">${l.t}</span><span class="s">${l.s}</span></span><span class="go">›</span></a>`));
+});
+const soon=document.getElementById('soonLinks');
+CONFIG.soon.forEach(l=>{
+  if(l.action==='forest'){
+    // 黑面森林的朋友們：可點，開「猜猜看」頁面
+    soon.appendChild(el(`<div class="card forestcard" id="forestOpen" role="button" tabindex="0"><span class="ic"><span class="emo">${l.emo}</span></span><span class="meta"><span class="t">${l.t}</span><span class="s">${l.s}</span></span><span class="pill">${l.tag}</span></div>`));
+  } else if(l.action==='vote'){
+    // 貼圖商店：可點，開「票選第一彈」頁面
+    soon.appendChild(el(`<div class="card forestcard" id="voteOpen" role="button" tabindex="0"><span class="ic"><span class="emo">${l.emo}</span></span><span class="meta"><span class="t">${l.t}</span><span class="s">${l.s}</span></span><span class="pill">${l.tag}</span></div>`));
+  } else if(l.action==='wish'){
+    // Discord / 周邊：可點，開「敲碗」彈窗
+    const wcard=el(`<div class="card forestcard" role="button" tabindex="0"><span class="ic"><span class="emo">${l.emo}</span></span><span class="meta"><span class="t">${l.t}</span><span class="s">${l.s}</span></span><span class="pill">${l.tag}</span></div>`);
+    wcard.addEventListener('click',()=>openWish(l));
+    wcard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openWish(l);}});
+    soon.appendChild(wcard);
+  } else {
+    soon.appendChild(el(`<div class="card soon"><span class="ic"><span class="emo">${l.emo}</span></span><span class="meta"><span class="t">${l.t}</span><span class="s">${l.s}</span></span><span class="pill">${l.tag}</span></div>`));
+  }
+});
+
+/* 換圖系統 */
+const DEFAULT_IMG={heroDay:CONFIG.img.heroDay,heroNight:CONFIG.img.heroNight,whisper:CONFIG.img.whisper,heart:CONFIG.img.heart,diary:CONFIG.img.diary};
+const userImg={};
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+Object.keys(DEFAULT_IMG).forEach(s=>{const v=lsGet('tora-img-'+s);if(v)userImg[s]=v;});
+function srcFor(slot){
+  if(userImg[slot])return userImg[slot];
+  const d=DEFAULT_IMG[slot];
+  return encodeURI(Array.isArray(d)?d[0]:d);
+}
+
+const heroImg=document.getElementById('heroImg');
+const whisperPic=document.getElementById('whisperPic');
+const heartImg=document.getElementById('heartImg');
+const diaryImg=document.getElementById('diaryImg');
+whisperPic.src=srcFor('whisper');
+heartImg.src=srcFor('heart');
+diaryImg.src=srcFor('diary');
+
+function heroSlot(){return (currentTheme()==='night')?'heroNight':'heroDay';}
+function refreshImg(slot){
+  if(slot==='whisper')whisperPic.src=srcFor('whisper');
+  else if(slot==='heart')heartImg.src=srcFor('heart');
+  else if(slot==='diary'){diaryImg.src=srcFor('diary');diaryImg.style.opacity='1';const b=document.getElementById('diaryImgB');if(b)b.remove();}
+  else if(slot===heroSlot())heroImg.src=srcFor(heroSlot());
+}
+function updateHeroSwapLabel(){
+  const l=document.getElementById('heroSwapLabel');
+  if(l)l.textContent=(currentTheme()==='night')?'＋ 換夜晚圖':'＋ 換白天圖';
+}
+function resizeDataURL(dataUrl,maxDim,cb){
+  const im=new Image();
+  im.onload=()=>{let w=im.width,h=im.height;
+    if(Math.max(w,h)>maxDim){const r=maxDim/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r);}
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    c.getContext('2d').drawImage(im,0,0,w,h);
+    let out;try{out=c.toDataURL('image/jpeg',0.86);}catch(e){out=dataUrl;}cb(out);};
+  im.onerror=()=>cb(dataUrl);im.src=dataUrl;
+}
+function loadFileToSlot(file,slot){
+  if(!file||!file.type||!file.type.startsWith('image/'))return;
+  const fr=new FileReader();
+  fr.onload=ev=>resizeDataURL(ev.target.result,1100,d=>{userImg[slot]=d;lsSet('tora-img-'+slot,d);refreshImg(slot);});
+  fr.readAsDataURL(file);
+}
+let pendingSlot=null;
+const fileInput=document.getElementById('imgFile');
+document.querySelectorAll('.swap-btn').forEach(b=>{
+  b.addEventListener('click',e=>{e.preventDefault();let s=b.dataset.slot;if(s==='hero')s=heroSlot();pendingSlot=s;fileInput.value='';fileInput.click();});
+});
+fileInput.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f&&pendingSlot)loadFileToSlot(f,pendingSlot);pendingSlot=null;});
+document.querySelectorAll('.editable').forEach(box=>{
+  box.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('drop');});
+  box.addEventListener('dragleave',()=>box.classList.remove('drop'));
+  box.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('drop');
+    const f=e.dataTransfer.files&&e.dataTransfer.files[0];let s=box.dataset.slot;if(s==='hero')s=heroSlot();loadFileToSlot(f,s);});
+});
+/* 換圖鈕：網址有 ?edit 才顯示（給 Albee 自己用，路人看不到） */
+if(!new URLSearchParams(location.search).has('edit')){
+  document.getElementById('editToggle').style.display='none';
+}
+document.getElementById('editToggle').addEventListener('click',()=>{
+  const on=document.body.classList.toggle('edit');
+  document.getElementById('editTxt').textContent=on?'完成':'換圖';
+  updateHeroSwapLabel();
+});
+document.getElementById('editToggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click();}});
+document.getElementById('resetAll').addEventListener('click',e=>{
+  e.preventDefault();
+  Object.keys(DEFAULT_IMG).forEach(s=>{delete userImg[s];lsDel('tora-img-'+s);});
+  whisperPic.src=srcFor('whisper');heartImg.src=srcFor('heart');diaryImg.src=srcFor('diary');diaryImg.style.opacity='1';heroImg.src=srcFor(heroSlot());
+  videoVal=CONFIG.video||'';lsDel(VIDEO_KEY);renderVideo();
+  startDiaryCarousel();
+});
+
+(function(){
+  const yt=CONFIG.live.find(l=>l.key==='youtube');
+  const btn=document.getElementById('ctaBtn');
+  if(yt&&btn){btn.href=yt.href;btn.target='_blank';btn.rel='noopener';}
+})();
+
+/* 今日の日誌・圖片真・crossfade 輪播（雙層、無空白） */
+let _diaryTimer=null;
+function startDiaryCarousel(){
+  if(_diaryTimer){clearInterval(_diaryTimer);_diaryTimer=null;}
+  const oldB=document.getElementById('diaryImgB'); if(oldB)oldB.remove();
+  if(userImg.diary)return;
+  const list=activeDiaryList();                 // 依當天金句的類別取圖；該類沒圖則用預設 10 張
+  if(!Array.isArray(list)||list.length===0)return;
+  if(list.length===1){ diaryImg.src=encodeURI(list[0]); diaryImg.style.opacity='1'; return; } // 該類只有 1 張＝靜態顯示
+
+  // 預先把 10 張都載入瀏覽器快取，避免切換時還在抓圖造成閃爍
+  list.forEach(u=>{const im=new Image();im.src=encodeURI(u);});
+
+  // 建立 B 層（疊在 A 上面）
+  const imgB=document.createElement('img');
+  imgB.id='diaryImgB';
+  imgB.alt='';
+  imgB.style.opacity='0';
+  diaryImg.parentNode.insertBefore(imgB, diaryImg.nextSibling);
+
+  // 每日不同起點（day-of-year 取餘數）
+  let baseIdx=0;
+  try{
+    const d=new Date();
+    const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+    baseIdx=((doy%list.length)+list.length)%list.length;
+  }catch(e){}
+
+  // A 顯示 list[baseIdx]，B 預載下一張
+  diaryImg.src=encodeURI(list[baseIdx]);
+  diaryImg.style.opacity='1';
+  imgB.src=encodeURI(list[(baseIdx+1)%list.length]);
+
+  // 文字不再跟圖同步：金句改由 DIARY_POOL 每日固定抽一篇（見下方 setDailyDiary）。這裡只輪播圖片。
+
+  let idx=baseIdx;
+  let aShowing=true;
+  _diaryTimer=setInterval(()=>{
+    if(userImg.diary){clearInterval(_diaryTimer);_diaryTimer=null;return;}
+    idx=(idx+1)%list.length;
+    // 圖片：真・crossfade
+    if(aShowing){imgB.style.opacity='1';diaryImg.style.opacity='0';}
+    else{diaryImg.style.opacity='1';imgB.style.opacity='0';}
+    aShowing=!aShowing;
+    // 背景預載下一張
+    const nextIdx=(idx+1)%list.length;
+    setTimeout(()=>{
+      const hidden=aShowing?imgB:diaryImg;
+      hidden.src=encodeURI(list[nextIdx]);
+    },950);
+  },5500);
+}
+// 注意：startDiaryCarousel() 的呼叫在下方 const DIARY 宣告之後，避免 TDZ 錯誤
+
+/* 今日の日誌 */
+const WD_JP=['日','月','火','水','木','金','土'];
+const DIARY=[
+  {jp:'今日のごちそう、ゲットしたよ。',     zh:'今天的大餐，買到手了。'},          // diary-1 港邊抱魚
+  {jp:'朝の光で、そっと伸びを。',           zh:'迎著晨光，輕輕伸個懶腰。'},        // diary-2 起床伸懶腰
+  {jp:'小さな幸せ、見つけたかも。',         zh:'好像找到一個小小的幸福。'},        // diary-3 舔霜淇淋
+  {jp:'あれ、濡れちゃった…。',              zh:'啊⋯不小心濕掉了。'},               // diary-4 灑水被噴
+  {jp:'今日もアルバイト、いってきます。',   zh:'今天也要打工，出發囉。'},          // diary-5 騎車外送
+  {jp:'あと一口だけ、ね。',                 zh:'再吃一口就好，嗯。'},              // diary-6 吃布丁
+  {jp:'帰り道、ちょっとだけ夢の中。',       zh:'回家的路上，悄悄走進夢裡一下下。'},// diary-7 火車閉眼
+  {jp:'今日の自分、よくがんばった。',       zh:'今天的自己，已經很努力了。'},      // diary-8 消防員
+  {jp:'花いっぱいで、心もぽかぽか。',       zh:'花滿滿的，心也暖暖的。'},          // diary-9 花店
+  {jp:'揚げたて、ひとついかが？',           zh:'剛炸好的，要不要嚐一個？'}         // diary-10 炸物攤
+];
+
+/* ════════════════════════════════════════════════════════════
+   📖 今日のTORA・日記池（50 篇，依日期抽一篇、當天固定）
+   分類：☕咖啡店 / 🍰食堂 / 🌧雨天 / 😪打工 / 🥹溫暖小事
+   要加句子：直接往這個陣列加 {emo,label,jp,zh} 即可，會自動納入輪替。
+   ════════════════════════════════════════════════════════════ */
+const DIARY_POOL=[
+  // ☕ 咖啡店
+  {emo:'☕',label:'咖啡店',jp:'「いらっしゃいませ」も、板についてきた。',zh:'「歡迎光臨」這句，好像說得越來越自然了。'},
+  {emo:'☕',label:'咖啡店',jp:'ラテのミルク、今日はきれいに泡立った。',zh:'今天的拿鐵奶泡，打得特別漂亮喔。'},
+  {emo:'☕',label:'咖啡店',jp:'常連さんに「いつもの？」って聞けた日。',zh:'今天能對熟客說出「老樣子嗎？」了。'},
+  {emo:'☕',label:'咖啡店',jp:'コーヒーの香りで、朝がそっと始まる。',zh:'咖啡香一飄起來，早晨就輕輕開始了。'},
+  {emo:'☕',label:'咖啡店',jp:'レジ打ち、もう手が覚えてきたみたい。',zh:'收銀的動作，手好像已經記起來了。'},
+  {emo:'☕',label:'咖啡店',jp:'落としたスプーン、誰も見てなかった、ふぅ。',zh:'湯匙掉了，還好沒人看到，呼。'},
+  {emo:'☕',label:'咖啡店',jp:'閉店前の、しんとした店内がすき。',zh:'打烊前那段安安靜靜的店裡，我很喜歡。'},
+  {emo:'☕',label:'咖啡店',jp:'今日のおすすめ、ちゃんと言えたよ。',zh:'今天的推薦，我有好好說出口了。'},
+  {emo:'☕',label:'咖啡店',jp:'ホットとアイス、間違えずに出せた。',zh:'熱的冰的，今天沒有送錯，太好了。'},
+  {emo:'☕',label:'咖啡店',jp:'カップを並べると、心もすこし整う。',zh:'把杯子排整齊，心也跟著整理了一點。'},
+  // 🍰 食堂
+  {emo:'🍰',label:'食堂',jp:'まかないのごはん、今日も染みたなあ。',zh:'今天的員工餐，也吃得好滿足。'},
+  {emo:'🍰',label:'食堂',jp:'揚げたて、ひとついかが？',zh:'剛炸好的，要不要嚐一個？'},
+  {emo:'🍰',label:'食堂',jp:'プリンの「ぷるん」、何回見てもすき。',zh:'布丁那個「啵嚕」的晃動，看幾次都喜歡。'},
+  {emo:'🍰',label:'食堂',jp:'お皿を拭く音だけの、静かな夜。',zh:'只剩擦盤子聲音的，安靜的夜。'},
+  {emo:'🍰',label:'食堂',jp:'「おいしい」って言われると、つかれが飛ぶ。',zh:'被說一句「好吃」，疲憊就飛走了。'},
+  {emo:'🍰',label:'食堂',jp:'今日のスープ、あったかいよ。',zh:'今天的湯，熱熱的喔。'},
+  {emo:'🍰',label:'食堂',jp:'大盛り、こっそりサービスしちゃった。',zh:'偷偷幫他多裝了一點，噓。'},
+  {emo:'🍰',label:'食堂',jp:'湯気の向こうで、誰かが笑ってる。',zh:'熱氣的另一頭，有人笑了。'},
+  {emo:'🍰',label:'食堂',jp:'厨房はせまいけど、ここが好き。',zh:'廚房雖然小小的，但我喜歡這裡。'},
+  {emo:'🍰',label:'食堂',jp:'最後の一皿、ぴかぴかに洗えた。',zh:'最後一個盤子，洗得亮晶晶。'},
+  // 🌧 雨天
+  {emo:'🌧',label:'雨天',jp:'雨の日は、世界の音がやわらかい。',zh:'下雨天，整個世界的聲音都變柔了。'},
+  {emo:'🌧',label:'雨天',jp:'傘にあたる音、子守唄みたいだね。',zh:'雨打在傘上的聲音，像搖籃曲呢。'},
+  {emo:'🌧',label:'雨天',jp:'濡れた道に、ネオンがにじむ。',zh:'濕掉的路上，霓虹暈成一片。'},
+  {emo:'🌧',label:'雨天',jp:'今日は早めに帰って、あったかいお茶。',zh:'今天早點回家，泡杯熱熱的茶。'},
+  {emo:'🌧',label:'雨天',jp:'長靴の中、足がぷかぷか笑ってる。',zh:'雨鞋裡的腳，撲通撲通地在笑。'},
+  {emo:'🌧',label:'雨天',jp:'窓の水滴、どれが先に落ちるかな。',zh:'窗上的水珠，猜猜哪一顆會先滑下來。'},
+  {emo:'🌧',label:'雨天',jp:'雨宿りも、わるくないね。',zh:'躲一下雨，其實也不賴。'},
+  {emo:'🌧',label:'雨天',jp:'雨上がり、空気がすこし甘い。',zh:'雨剛停，空氣裡有一點點甜。'},
+  {emo:'🌧',label:'雨天',jp:'傘をわすれた日は、走る言い訳になる。',zh:'忘了帶傘的日子，剛好給自己一個奔跑的藉口。'},
+  {emo:'🌧',label:'雨天',jp:'しずくの音を聞きながら、ひと休み。',zh:'聽著雨滴的聲音，休息一下下。'},
+  // 😪 打工
+  {emo:'😪',label:'打工',jp:'今日もアルバイト、いってきます。',zh:'今天也要打工，出發囉。'},
+  {emo:'😪',label:'打工',jp:'足はくたくた、でも心はすこし軽い。',zh:'腳很痠，但心輕輕的。'},
+  {emo:'😪',label:'打工',jp:'給料日まで、あと少し。がんばろ。',zh:'離發薪日還有一點點，再撐一下。'},
+  {emo:'😪',label:'打工',jp:'制服に着替えると、スイッチが入る。',zh:'換上制服，開關就打開了。'},
+  {emo:'😪',label:'打工',jp:'ミス一回、ちゃんと謝れた。えらい。',zh:'出了一個小錯，但有好好道歉，很棒。'},
+  {emo:'😪',label:'打工',jp:'休憩の10分、宇宙でいちばん尊い。',zh:'休息的那十分鐘，是宇宙最珍貴的。'},
+  {emo:'😪',label:'打工',jp:'「おつかれさま」が、いちばんのごほうび。',zh:'一句「辛苦了」，就是最好的獎勵。'},
+  {emo:'😪',label:'打工',jp:'終電に間に合った、今日の勝利。',zh:'趕上末班車，就是今天的勝利。'},
+  {emo:'😪',label:'打工',jp:'通勤の電車で、ちょっとだけ夢の中。',zh:'通勤的電車上，悄悄走進夢裡一下下。'},
+  {emo:'😪',label:'打工',jp:'今日の自分、よくがんばった。',zh:'今天的自己，已經很努力了。'},
+  // 🥹 溫暖小事
+  {emo:'🥹',label:'溫暖小事',jp:'小さな幸せ、見つけたかも。',zh:'好像找到了一個小小的幸福。'},
+  {emo:'🥹',label:'溫暖小事',jp:'誰かのため息に、そっと寄りそう。',zh:'有人嘆氣的時候，就靜靜陪在旁邊。'},
+  {emo:'🥹',label:'溫暖小事',jp:'帰り道の月が、ついてきてくれた。',zh:'回家路上的月亮，一路跟著我。'},
+  {emo:'🥹',label:'溫暖小事',jp:'コンビニの肉まん、てのひらがあったかい。',zh:'便利商店的肉包，把手心都焐暖了。'},
+  {emo:'🥹',label:'溫暖小事',jp:'今日きみが笑った、それでもう十分。',zh:'今天你笑了，這樣就夠了。'},
+  {emo:'🥹',label:'溫暖小事',jp:'無理しないで、ゆっくりね。',zh:'別勉強，慢慢來就好。'},
+  {emo:'🥹',label:'溫暖小事',jp:'ねこは喋らないけど、そばにいるよ。',zh:'貓不會說話，但會一直在你旁邊。'},
+  {emo:'🥹',label:'溫暖小事',jp:'がんばったご褒美に、ひとくちの甘いもの。',zh:'努力的獎賞，是一口甜甜的東西。'},
+  {emo:'🥹',label:'溫暖小事',jp:'ふとんに入る瞬間が、いちばん好き。',zh:'鑽進被窩的那一刻，最喜歡了。'},
+  {emo:'🥹',label:'溫暖小事',jp:'今夜もここにいるよ。',zh:'今晚，也在這裡陪你。'}
+];
+
+// 類別 → 圖片清單：當天金句屬於哪一類，就用那一類的圖；該類沒放就用預設 10 張
+const CAT_KEY={'咖啡店':'cafe','食堂':'diner','雨天':'rain','打工':'work','溫暖小事':'warm'};
+function todayDiaryEntry(){
+  const d=new Date(); const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+  return DIARY_POOL[((doy%DIARY_POOL.length)+DIARY_POOL.length)%DIARY_POOL.length];
+}
+function activeDiaryList(){
+  const e=todayDiaryEntry();
+  const key=e?CAT_KEY[e.label]:null;
+  const byCat=(CONFIG.img.diaryByCat||{})[key];
+  return (Array.isArray(byCat)&&byCat.length)?byCat:CONFIG.img.diary;
+}
+
+// DIARY 已初始化，現在可以安全啟動輪播
+startDiaryCarousel();
+(function(){
+  const d=new Date();
+  const dd=document.getElementById('diaryDate'); if(dd)dd.textContent=(d.getMonth()+1)+' / '+d.getDate();
+  const wd=document.getElementById('diaryWd'); if(wd)wd.textContent=WD_JP[d.getDay()]+'曜日';
+  const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+  const e=DIARY_POOL[((doy%DIARY_POOL.length)+DIARY_POOL.length)%DIARY_POOL.length];
+  const jp=document.getElementById('diaryJp'); if(jp)jp.textContent=e.jp;
+  const zh=document.getElementById('diaryZh'); if(zh)zh.textContent=e.zh;
+  const cat=document.getElementById('diaryCat'); if(cat)cat.textContent=e.emo+' '+e.label;
+})();
+
+/* 最新影片 */
+const VIDEO_KEY='tora-video';
+let videoVal = lsGet(VIDEO_KEY) || CONFIG.video || '';
+function getVideo(){return videoVal;}
+function setVideo(v){ videoVal=v; if(v) lsSet(VIDEO_KEY,v); else lsDel(VIDEO_KEY); renderVideo(); }
+function escAttr(s){return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;');}
+function parseMedia(u){
+  if(!u)return null; u=u.trim();
+  let ig=u.match(/instagram\.com\/(reels?|p|tv)\/([A-Za-z0-9_\-]+)/);
+  if(ig){const t=(ig[1]==='reels'?'reel':ig[1]); return {kind:'ig',type:t,url:'https://www.instagram.com/'+t+'/'+ig[2]+'/'};}
+  let sh=u.match(/shorts\/([A-Za-z0-9_\-]{6,})/);
+  if(sh)return{kind:'yt',type:'video',id:sh[1],vert:true};
+  let ch=u.match(/channel\/(UC[A-Za-z0-9_\-]{10,})/);
+  if(ch)return{kind:'yt',type:'list',id:'UU'+ch[1].slice(2)};
+  let m=u.match(/[?&]list=([A-Za-z0-9_\-]+)/);
+  if(m)return{kind:'yt',type:'list',id:m[1]};
+  let v=u.match(/[?&]v=([A-Za-z0-9_\-]{6,})/)||u.match(/youtu\.be\/([A-Za-z0-9_\-]{6,})/)||u.match(/embed\/([A-Za-z0-9_\-]{6,})/);
+  if(v)return{kind:'yt',type:'video',id:v[1]};
+  if(/^[A-Za-z0-9_\-]{6,}$/.test(u))return{kind:'yt',type:'video',id:u};
+  return null;
+}
+function videoFormHTML(){
+  return '<div class="ph"><div class="play">▶</div><div>最新の動画</div>'
+    +'<div class="vform"><input id="vidInput" type="text" value="'+escAttr(getVideo())+'" placeholder="貼上 YouTube 或 Instagram 連結…"><button class="ph-btn" id="vidApply" type="button">套用</button></div>'
+    +'<small>YouTube 單片／清單／頻道，或 Instagram Reel／貼文 都可以・留空＝清除</small></div>';
+}
+function bindForm(){
+  const ap=document.getElementById('vidApply'), inp=document.getElementById('vidInput');
+  if(ap)ap.addEventListener('click',()=>setVideo(((inp&&inp.value)||'').trim()));
+  if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();setVideo((inp.value||'').trim());}});
+}
+function showVideoForm(){const box=document.getElementById('videoBox');if(!box)return;box.innerHTML=videoFormHTML();bindForm();}
+function bindEdit(){const ed=document.getElementById('vidEdit');if(ed)ed.addEventListener('click',showVideoForm);}
+function isVert(p){return (p&&p.vert===true)||(p&&p.kind==='ig')||CONFIG.videoVertical===true;}
+function renderVideo(){
+  const box=document.getElementById('videoBox'); if(!box)return;
+  const p=parseMedia(getVideo());
+  if(!p){ box.classList.remove('portrait'); box.innerHTML=videoFormHTML(); bindForm(); return; }
+  const vert=isVert(p);
+  box.classList.toggle('portrait',vert);
+  if(p.kind==='ig'){
+    box.innerHTML='<div class="vfacade ig">'
+      +'<span class="iglabel">Instagram '+(p.type==='reel'?'Reel':(p.type==='tv'?'IGTV':'貼文'))+'</span>'
+      +'<a class="vplay" href="'+p.url+'" target="_blank" rel="noopener" aria-label="在 Instagram 觀看">▶</a>'
+      +'<a class="vopen" href="'+p.url+'" target="_blank" rel="noopener">在 Instagram 觀看 ↗</a>'
+      +'<button class="vid-btn" id="vidEdit" type="button">換影片連結</button></div>';
+    bindEdit(); return;
+  }
+  const watch=p.type==='list'?'https://www.youtube.com/playlist?list='+p.id:'https://www.youtube.com/watch?v='+p.id;
+  const embed=p.type==='list'
+    ? 'https://www.youtube.com/embed/videoseries?list='+p.id+'&rel=0&autoplay=1&playsinline=1'
+    : 'https://www.youtube.com/embed/'+p.id+'?rel=0&autoplay=1&playsinline=1';
+  let thumbHTML='';
+  if(p.type==='video'){
+    const t1=vert?('https://i.ytimg.com/vi/'+p.id+'/oardefault.jpg'):('https://i.ytimg.com/vi/'+p.id+'/hqdefault.jpg');
+    const t2='https://i.ytimg.com/vi/'+p.id+'/hqdefault.jpg';
+    thumbHTML='<img class="vthumb" src="'+t1+'" alt="" onerror="this.onerror=null;this.src=\''+t2+'\'">';
+  }
+  box.innerHTML='<div class="vfacade">'+thumbHTML
+    +'<button class="vplay" id="vidPlay" type="button" aria-label="播放">▶</button>'
+    +'<a class="vopen" href="'+watch+'" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>'
+    +'<button class="vid-btn" id="vidEdit" type="button">換影片連結</button></div>';
+  const pl=document.getElementById('vidPlay'); if(pl)pl.addEventListener('click',()=>{
+    box.innerHTML='<iframe src="'+embed+'" title="TORA 最新影片" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';
+  });
+  bindEdit();
+}
+renderVideo();
+
+(function(){
+  const box=document.getElementById('contactBox'),a=document.getElementById('contactBtn');
+  if(CONFIG.email&&box&&a){
+    a.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('【合作洽談】TORA');
+    box.style.display='';
+  }
+})();
+
+(function(){const c=document.getElementById('copy');if(c)c.textContent='© '+new Date().getFullYear()+' TORA ・《黑面森林的朋友們》';})();
+
+/* 時間感 */
+const SCENES=[
+  { from:5,  to:11, theme:'day',   ico:'☀️',
+    status:'出勤前・準備上工',
+    jp:'おはよう。今日もいちにち、ぼちぼちね。', zh:'早安。今天也慢慢來、一步一步就好。',
+    greet:'朝の海風巷。Warm Harbor City' },
+  { from:11, to:17, theme:'day',   ico:'☕',
+    status:'アルバイト中・打工中',
+    jp:'おつかれさま。ちゃんとごはん食べた？', zh:'午安，今天辛苦了。記得好好吃飯喔。',
+    greet:'昼下がりのコンビニ。Warm Harbor City' },
+  { from:17, to:22, theme:'night', ico:'🍜',
+    status:'配信中・直播陪你',
+    jp:'おかえり。今夜もここにいるよ。', zh:'歡迎回家。今晚，也在這裡陪你。',
+    greet:'夜の小さな部屋。Warm Harbor City' },
+  { from:22, to:29, theme:'night', ico:'🌙',
+    status:'夜ふかし中・深夜陪伴',
+    jp:'まだ起きてるの？むりしないでね。', zh:'還沒睡嗎？別太勉強自己喔，TORA陪你。',
+    greet:'真夜中。星がきれいだよ。Warm Harbor City' }
+];
+function sceneNow(){
+  const h=new Date().getHours();
+  return SCENES.find(s=> (h>=s.from && h<s.to) || (s.to>24 && h < s.to-24) ) || SCENES[2];
+}
+function sceneFor(theme){
+  const h=new Date().getHours();
+  if(theme==='night') return (h>=17&&h<22)?SCENES[2]:SCENES[3];
+  return (h>=5&&h<11)?SCENES[0]:SCENES[1];
+}
+let manual=null;
+try{ manual=localStorage.getItem('tora-theme'); }catch(e){}
+function applyTheme(theme){
+  const night = theme==='night';
+  document.body.classList.toggle('night',night);
+  heroImg.src=srcFor(night?'heroNight':'heroDay');
+  document.getElementById('themeIco').textContent = night?'☀️':'🌙';
+  document.getElementById('themeTxt').textContent = night?'昼の部屋':'夜の部屋';
+  updateHeroSwapLabel();
+}
+function currentTheme(){ return manual || sceneNow().theme; }
+function refresh(){
+  const theme=currentTheme();
+  const sc=sceneFor(theme);
+  document.getElementById('statusTxt').textContent=sc.status;
+  document.getElementById('tagJp').textContent=sc.jp;
+  document.getElementById('tagZh').textContent=sc.zh;
+  document.getElementById('greet').textContent=sc.greet;
+  applyTheme(theme);
+}
+refresh();
+setInterval(refresh,60000);
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  manual = (currentTheme()==='night')?'day':'night';
+  try{ localStorage.setItem('tora-theme',manual); }catch(e){}
+  refresh();
+});
+document.getElementById('themeToggle').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click();}
+});
+
+const WHISPERS=[
+  {jp:'今日もおつかれさま。', zh:'今天也辛苦了。'},
+  {jp:'貓は喋らないけど、そばにいると孤独が軽くなる。', zh:'貓不用說話，窩在你旁邊，孤獨就變輕了。'},
+  {jp:'あと一口だけ…。', zh:'再吃一口就好…。'},
+  {jp:'感覺今天好像、有點幸福耶…。', zh:'なんだか今日、ちょっと幸せかも…。'},
+  {jp:'エレベーター付きの部屋、いつか買えるかな。', zh:'有電梯的公寓，總有一天買得到吧。'},
+  {jp:'無理しないで、ゆっくりね。', zh:'別勉強，慢慢來就好。'}
+];
+const FOOTERS=[
+  'ゆっくりでいい。慢慢來，也沒關係。',
+  'おやすみの前に、ちょっとだけ。睡前，再待一下下。',
+  'また明日ね。明天，再見囉。'
+];
+let wi=0, fi=0;
+const wLine=document.getElementById('whisperLine');
+const fLine=document.getElementById('footLine');
+function showWhisper(){
+  const w=WHISPERS[wi%WHISPERS.length];
+  wLine.style.opacity=0;
+  setTimeout(()=>{ wLine.innerHTML=`${w.jp}<small>${w.zh}</small>`; wLine.style.opacity=1; },500);
+  wi++;
+}
+function showFooter(){
+  fLine.style.opacity=0;
+  setTimeout(()=>{ fLine.textContent=FOOTERS[fi%FOOTERS.length]; fLine.style.opacity=1; fLine.style.transition='opacity .6s ease'; },500);
+  fi++;
+}
+showWhisper(); setInterval(showWhisper,5200);
+setInterval(showFooter,7000);
+
+/* ════════════════════════════════════════════════════════════
+   ★ V2 互動區：今日心情 / 稱呼系統 / 陪陪TORA / 計數器（本機版）
+   ════════════════════════════════════════════════════════════ */
+function _doy(){const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);}
+function _todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+
+/* ── 今日心情：依日期固定，當天所有人看到相同 ── */
+// img：對應圖檔放在 網頁圖/ ；若圖檔不存在會自動退回顯示 emoji（不會破圖）
+const MOODS=[
+  {emo:'☕', img:'網頁圖/mood-1.png', jp:'アルバイト・モード',  zh:'打工模式啟動中'},     // mood-1 工作服自信
+  {emo:'😪', img:'網頁圖/mood-2.png', jp:'ちょっと、ねむい…',   zh:'有點睏…慢慢醒'},       // mood-2 火車上睡著
+  {emo:'🍮', img:'網頁圖/mood-3.png', jp:'プリン、たべたいな',  zh:'好想吃布丁'},           // mood-3 想吃甜點
+  {emo:'🥹', img:'網頁圖/mood-4.png', jp:'なんだか、じーん…',   zh:'有點感動中'},           // mood-4 星星眼回家
+  {emo:'🌧', img:'網頁圖/mood-5.png', jp:'あめの日モード',      zh:'雨天模式・窩著就好'},   // mood-5 靠窗窩著
+  {emo:'🐟', img:'網頁圖/mood-6.jpg', jp:'おさかな、ほしい',    zh:'今天想要小魚乾'},       // mood-6 港邊提魚袋（.jpg）
+  {emo:'🌙', img:'網頁圖/mood-7.png', jp:'のんびり、いきます',  zh:'今天想慢慢過'}          // mood-7 下班便服
+];
+(function(){
+  const m=MOODS[((_doy()%MOODS.length)+MOODS.length)%MOODS.length];
+  const box=document.getElementById('moodEmo'), img=document.getElementById('moodImg');
+  const j=document.getElementById('moodJp'), z=document.getElementById('moodZh');
+  if(img&&box){
+    img.onerror=function(){ img.remove(); box.textContent=m.emo; }; // 圖檔缺失 → 退回 emoji
+    img.alt=m.zh;
+    img.src=encodeURI(m.img);
+  }
+  if(j)j.textContent=m.jp; if(z)z.textContent=m.zh;
+})();
+
+/* ── 稱呼系統 ── */
+const NAME_KEY='tora_friend_name';
+const RANDOM_NAMES=['焦糖拿鐵','布丁研究員','鮭魚收藏家','雨天散步員','吐司烘焙師','深夜泡麵長','奶油麵包君'];
+function getFriendName(){ return lsGet(NAME_KEY)||''; }
+function setFriendName(n){ if(n)lsSet(NAME_KEY,n); }
+const nameModal=document.getElementById('nameModal');
+let _afterName=null; // 取名後要接著做的事（例如先前點的互動）
+function openNameModal(after){
+  _afterName=after||null;
+  if(nameModal)nameModal.classList.add('show');
+}
+function closeNameModal(){ if(nameModal)nameModal.classList.remove('show'); }
+if(nameModal){
+  nameModal.querySelectorAll('.opt').forEach(b=>{
+    b.addEventListener('click',()=>{
+      let n=b.dataset.name;
+      if(n==='__random__')n=RANDOM_NAMES[Math.floor(Math.random()*RANDOM_NAMES.length)];
+      setFriendName(n);
+      closeNameModal();
+      updatePetHello();
+      const cb=_afterName;_afterName=null;
+      if(typeof cb==='function')setTimeout(cb,180);
+    });
+  });
+  nameModal.addEventListener('click',e=>{ if(e.target===nameModal)closeNameModal(); });
+}
+function updatePetHello(){
+  const h=document.getElementById('petHello'); if(!h)return;
+  const n=getFriendName();
+  h.textContent=n?('おかえり、'+n+'。歡迎回來'):'';
+}
+updatePetHello();
+
+/* ── 陪陪TORA：氣泡回應 + 表情切換 + 輕量動畫 ── */
+// 回應依 TORA 風格潤飾（日文主氛圍＋中文情緒），{name} 會帶入稱呼
+// \n 會被轉成換行，讓長句固定斷成兩行（在自然停頓處斷）
+const REPLIES={
+  cheer:{ face:'🥹', fx:'❤️',
+    jp:'ありがとう、{name}。\n今日もしっかり、はたらいてくるね。',
+    zh:'謝謝你，{name}。\n今天也會好好努力打工的。'},
+  coffee:{ face:'😊', fx:'☕',
+    jp:'わぁ、ホットラテだ。\n{name}、しみるなぁ…。',
+    zh:'哇，是熱拿鐵耶。\n{name}，暖到心裡了…。'},
+  cake:{ face:'🤤', fx:'🍰',
+    jp:'これは…\nぜんぶ、たべちゃうね。',
+    zh:'這個…\n我會全部吃光的喔。'}
+};
+function fillName(s){
+  const n=getFriendName();
+  if(n)return s.replace(/\{name\}/g,n);
+  // 還沒取名時：把 {name} 連同前後的頓號一起拿掉，剩下的補「你」
+  return s.replace(/[、，]?\{name\}[、，]?/g,'').replace(/\{name\}/g,'你');
+}
+const petFace=document.getElementById('petFace');
+const petFaceImg=document.getElementById('petFaceImg');
+const petFaceEmo=document.getElementById('petFaceEmo');
+const petFaceVid=document.getElementById('petFaceVid');
+// 上方 TORA 表情：每個狀態放在 網頁圖/ ；
+//   待機 = 靜態圖；按下去 = 播一次反應影片（pet-xxx.mp4）。
+//   保險鏈：影片 .mp4 → 靜態圖 .png → .jpg → emoji（缺檔都不會破圖）
+const PET_FACES={
+  idle:  {emo:'😊', base:'pet-idle'},   // 平常待機
+  cheer: {emo:'🥹', base:'pet-cheer'},  // 被加油
+  coffee:{emo:'😊', base:'pet-coffee'}, // 收到咖啡
+  cake:  {emo:'🤤', base:'pet-cake'}    // 收到蛋糕
+};
+// 每張頭像：上傳圖（localStorage）優先，否則用 網頁圖/pet-xxx.png（找不到再試 .jpg，都沒有就 emoji）
+// 裁切由 CONFIG.petFit / 調整模式 即時套用
+function getFaceFit(state){
+  let v=null; try{ v=JSON.parse(lsGet('tora-petfit-'+state)||'null'); }catch(e){}
+  const d=(CONFIG.petFit&&CONFIG.petFit[state])||{x:50,y:42,zoom:2.4};
+  return (v&&typeof v.x==='number')?v:{x:d.x,y:d.y,zoom:d.zoom};
+}
+function applyFaceFit(state){
+  if(!petFaceImg)return; const f=getFaceFit(state);
+  petFaceImg.style.objectPosition=f.x+'% '+f.y+'%';
+  petFaceImg.style.transform='scale('+f.zoom+')';
+  petFaceImg.style.transformOrigin=f.x+'% '+f.y+'%';
+}
+function setPetFace(state){
+  const f=PET_FACES[state]||PET_FACES.idle;
+  if(petFaceEmo)petFaceEmo.textContent=f.emo;
+  if(petFace){petFace.classList.remove('pop');void petFace.offsetWidth;petFace.classList.add('pop');}
+  if(!petFaceImg)return;
+  const up=lsGet('tora-petimg-'+f.base);     // 上傳的預覽圖（本機）
+  petFaceImg.style.display='none';
+  petFaceImg.dataset.ext='png';
+  petFaceImg.dataset.up=up?'1':'';
+  petFaceImg.onload=function(){ petFaceImg.style.display='block'; };
+  petFaceImg.onerror=function(){
+    if(!petFaceImg.dataset.up && petFaceImg.dataset.ext==='png'){ petFaceImg.dataset.ext='jpg'; petFaceImg.src=encodeURI('網頁圖/'+f.base+'.jpg'); }
+    else { petFaceImg.style.display='none'; }   // 都沒有 → 顯示 emoji
+  };
+  applyFaceFit(state);
+  petFaceImg.src = up ? up : encodeURI('網頁圖/'+f.base+'.png');
+}
+function showIdleFace(){ setPetFace('idle'); }
+const petBubble=document.getElementById('petBubble');
+const bubbleJp=document.getElementById('bubbleJp');
+const bubbleZh=document.getElementById('bubbleZh');
+const fxLayer=document.getElementById('fxLayer');
+let _faceTimer=null;
+function spawnFx(emoji){
+  if(!fxLayer)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const n=7;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');
+    s.className='fxbit';s.textContent=emoji;
+    s.style.left=(18+Math.random()*64)+'%';
+    s.style.animationDelay=(Math.random()*0.35)+'s';
+    s.style.fontSize=(17+Math.random()*12)+'px';
+    fxLayer.appendChild(s);
+    setTimeout(()=>s.remove(),2000);
+  }
+}
+function doInteraction(act){
+  const r=REPLIES[act]; if(!r)return;
+  // 表情：換成該反應的靜態圖＋pop；4.2 秒後回待機（編輯模式不自動回，方便調整）
+  setPetFace(act);
+  if(_faceTimer)clearTimeout(_faceTimer);
+  _faceTimer=setTimeout(()=>{ if(!document.body.classList.contains('edit'))showIdleFace(); },4200);
+  // 氣泡
+  if(petBubble){
+    petBubble.classList.remove('show');
+    if(bubbleJp)bubbleJp.innerHTML=fillName(r.jp).replace(/\n/g,'<br>');
+    if(bubbleZh)bubbleZh.innerHTML=fillName(r.zh).replace(/\n/g,'<br>');
+    void petBubble.offsetWidth;petBubble.classList.add('show');
+  }
+  // 動畫
+  spawnFx(r.fx);
+  // 計數
+  bumpTally(act);
+  // 領金幣（每種每天一次）→ 進個人錢包，可拿去蓋小鎮
+  if(typeof claimEarn==='function'){
+    const got=claimEarn(act);
+    if(got>0 && typeof showCoinToast==='function') showCoinToast('+'+got+' 🪙 收進錢包');
+  }
+}
+document.querySelectorAll('.pet .act').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const act=b.dataset.act;
+    // 首次互動且尚未取名 → 先彈稱呼，取名後再回應
+    if(!getFriendName()){ openNameModal(()=>doInteraction(act)); return; }
+    doInteraction(act);
+  });
+});
+// 載入時氣泡先放一句招呼語（框已固定高度，之後切換回應不會跳動）
+(function(){
+  if(bubbleJp)bubbleJp.innerHTML='今日も、来てくれてありがとう。';
+  if(bubbleZh)bubbleZh.innerHTML='點下面的按鈕，陪陪 TORA 吧。';
+  if(petBubble)petBubble.classList.add('show');
+})();
+
+/* 🐱 頭像調整模式（換圖模式才出現）：選臉 → 上傳圖／拉滑桿調裁切，即時預覽（存本機） */
+const petFaceFileInput=document.createElement('input');
+petFaceFileInput.type='file'; petFaceFileInput.accept='image/*'; petFaceFileInput.style.display='none';
+document.body.appendChild(petFaceFileInput);
+let _petEditFace='idle';
+petFaceFileInput.addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0]; if(!file)return;
+  const base=(PET_FACES[_petEditFace]||PET_FACES.idle).base;
+  const fr=new FileReader();
+  fr.onload=ev=>resizeDataURL(ev.target.result,560,d=>{ lsSet('tora-petimg-'+base,d); setPetFace(_petEditFace); });
+  fr.readAsDataURL(file);
+});
+(function(){
+  const tabs=document.getElementById('fitTabs');
+  const z=document.getElementById('fitZoom'),x=document.getElementById('fitX'),y=document.getElementById('fitY'),val=document.getElementById('fitVal'),rst=document.getElementById('fitReset'),up=document.getElementById('fitUpload');
+  if(!tabs||!z)return;
+  function show(f){ if(val)val.textContent='petFit.'+_petEditFace+':{x:'+f.x+', y:'+f.y+', zoom:'+f.zoom+'}'; }
+  function load(){ const f=getFaceFit(_petEditFace); z.value=f.zoom; x.value=f.x; y.value=f.y; show(f); }
+  function selectFace(face){
+    _petEditFace=face;
+    tabs.querySelectorAll('.fittab').forEach(b=>b.classList.toggle('on',b.dataset.face===face));
+    setPetFace(face); load();
+  }
+  tabs.querySelectorAll('.fittab').forEach(b=>b.addEventListener('click',()=>selectFace(b.dataset.face)));
+  function upd(){ const f={x:+x.value,y:+y.value,zoom:Math.round(parseFloat(z.value)*100)/100}; lsSet('tora-petfit-'+_petEditFace,JSON.stringify(f)); applyFaceFit(_petEditFace); show(f); }
+  [z,x,y].forEach(s=>s.addEventListener('input',upd));
+  if(rst)rst.addEventListener('click',()=>{ lsDel('tora-petfit-'+_petEditFace); load(); applyFaceFit(_petEditFace); });
+  if(up)up.addEventListener('click',()=>{ petFaceFileInput.value=''; petFaceFileInput.click(); });
+  selectFace('idle');
+})();
+
+/* ── 社群陪伴計數器（本機版・localStorage） ──
+   ⚠ 目前是「本機版」：暖場基數依當日日期固定產生（當天所有人看到的起始數相近），
+     再加上「這台裝置自己今天點的次數」。數字記在訪客自己的瀏覽器，不會跨裝置共享。
+   之後要換成「真・全站共享」時，把 readTally / writeTally 改成讀寫 Supabase 即可，
+     其餘 UI 與動畫都不用動。 */
+const TALLY_KEY='tora_tally';
+// 依日期種子產生暖場基數（deterministic：同一天結果固定）
+function _seedRand(seed){ let x=Math.sin(seed)*10000; return x-Math.floor(x); }
+function ambientBase(){
+  const doy=_doy();
+  const cheer = 120 + Math.floor(_seedRand(doy*3.1 +1)*90);
+  const coffee= 70  + Math.floor(_seedRand(doy*2.7 +2)*55);
+  const cake  = 45  + Math.floor(_seedRand(doy*1.9 +3)*40);
+  return {cheer,coffee,cake};
+}
+function readMine(){
+  try{
+    const raw=lsGet(TALLY_KEY); if(!raw)return null;
+    const o=JSON.parse(raw);
+    if(o&&o.day===_todayKey())return o;
+  }catch(e){}
+  return null;
+}
+function writeMine(o){ try{lsSet(TALLY_KEY,JSON.stringify(o));}catch(e){} }
+let mine=readMine()||{day:_todayKey(),cheer:0,coffee:0,cake:0};
+function renderTally(bumpKey){
+  const base=ambientBase();
+  const c={cheer:base.cheer+mine.cheer, coffee:base.coffee+mine.coffee, cake:base.cake+mine.cake};
+  const map={cheer:'tnCheer',coffee:'tnCoffee',cake:'tnCake'};
+  Object.keys(map).forEach(k=>{
+    const el=document.getElementById(map[k]); if(!el)return;
+    el.textContent=c[k].toLocaleString('en-US');
+    if(k===bumpKey){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
+  });
+  const sum=document.getElementById('tnSum');
+  if(sum)sum.textContent=(c.cheer+c.coffee+c.cake).toLocaleString('en-US');
+}
+function bumpTally(act){
+  if(!(act in mine))return;
+  mine[act]++; mine.day=_todayKey(); writeMine(mine);
+  renderTally(act);
+}
+renderTally();
+setPetFace('idle');  // 載入時顯示待機表情（有 pet-idle 圖就用圖，沒有就 😊）
+
+/* ════════════════════════════════════════════════════════════
+   ★ P2-1 今日密語：輸入暗號解鎖隱藏語錄（純前端，存 localStorage）
+   要新增/修改暗號：直接改下面 SECRETS（key 用大寫；日文 key 直接寫）。
+   注意：暗號寫在前端，view-source 看得到，只是「有認真看影片」的小彩蛋。
+   ════════════════════════════════════════════════════════════ */
+const SECRETS={
+  'LATTE':  {jp:'ラテのうらメニュー、きみだけに。',           zh:'拿鐵的隱藏菜單，只給你。'},
+  'FISH':   {jp:'小魚包のいちばん下に、ひみつのおまけ。',      zh:'小魚乾包的最底層，藏著祕密的小驚喜。'},
+  'TORA':   {jp:'ほんとうの名前、知ってるのはきみだけ。',      zh:'我真正的名字，只有你知道喔。'},
+  'おやすみ':{jp:'今夜のぶんの「おやすみ」、とっておいたよ。',  zh:'今晚份的「晚安」，我幫你留著了。'}
+};
+const SECRET_KEY='tora_secrets';
+function getUnlocked(){ try{return JSON.parse(lsGet(SECRET_KEY)||'[]');}catch(e){return [];} }
+function addUnlocked(code){ const a=getUnlocked(); if(a.indexOf(code)<0){a.push(code);lsSet(SECRET_KEY,JSON.stringify(a));} }
+function revealSecret(code){
+  const s=SECRETS[code]; if(!s)return;
+  const rv=document.getElementById('secretReveal');
+  const rjp=document.getElementById('secretJp'), rzh=document.getElementById('secretZh');
+  if(rjp)rjp.textContent=s.jp; if(rzh)rzh.textContent=s.zh;
+  if(rv){rv.classList.remove('show');void rv.offsetWidth;rv.classList.add('show');}
+}
+(function(){
+  // 開關：showSecret=false 時整區隱藏（之後要送禮物，改成 true 即可回來）
+  if(!CONFIG.showSecret){
+    const lbl=document.getElementById('secretLabel'), box=document.getElementById('secretBox');
+    if(lbl)lbl.style.display='none'; if(box)box.style.display='none';
+    return;
+  }
+  const inp=document.getElementById('secretInput'), btn=document.getElementById('secretBtn'), msg=document.getElementById('secretMsg');
+  function tryCode(){
+    const raw=((inp&&inp.value)||'').trim(); if(!raw)return;
+    const code=raw.toUpperCase();                  // 英文不分大小寫；日文 toUpperCase 不變
+    const key = SECRETS[code]?code:(SECRETS[raw]?raw:null);
+    if(key){ addUnlocked(key); revealSecret(key); if(msg)msg.textContent='原來你有認真看影片。'; if(inp)inp.value=''; }
+    else { if(msg)msg.textContent='うーん、ちがうみたい…。再回去看看影片？'; }
+  }
+  if(btn)btn.addEventListener('click',tryCode);
+  if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryCode();}});
+  const un=getUnlocked();                           // 回訪：顯示最後解鎖的一則
+  if(un.length){ revealSecret(un[un.length-1]); if(msg)msg.textContent='（已解鎖 '+un.length+' 則密語）'; }
+})();
+
+/* ════════════════════════════════════════════════════════════
+   ★ P2-2 TORA小鎮：點卡片開彈窗，「為TORA加油」噴愛心（獨立動畫、不連動計數器）
+   ════════════════════════════════════════════════════════════ */
+const townModal=document.getElementById('townModal');
+const townOpenEl=document.getElementById('townOpen');
+function openTown(){ if(townModal){townModal.classList.add('show'); if(typeof refreshTown==='function')refreshTown();} }
+function closeTown(){ if(townModal)townModal.classList.remove('show'); }
+if(townOpenEl){
+  townOpenEl.addEventListener('click',openTown);
+  townOpenEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTown();}});
+}
+if(townModal){ townModal.addEventListener('click',e=>{ if(e.target===townModal)closeTown(); }); }
+/* ════════ 🪙 TORA小鎮系統：個人錢包（本機）＋ 共享建設進度（Supabase）════════
+   賺幣：每日簽到+1、當日首次 加油+1 / 咖啡+2 / 蛋糕+3（每項每天一次）
+   投入：把錢包金幣投進 4 個項目（全站共享進度）；蓋好 → 解鎖該場景小故事
+   ─ SB / _sbUrl / _sbHeaders 也供 投票、敲碗 共用 ─ */
+const SB=(CONFIG.supabase&&CONFIG.supabase.url&&CONFIG.supabase.anonKey)?CONFIG.supabase:null;
+function _sbUrl(p){return CONFIG.supabase.url.replace(/\/$/,'')+p;}
+function _sbHeaders(){return {'apikey':SB.anonKey,'Authorization':'Bearer '+SB.anonKey,'Content-Type':'application/json'};}
+
+/* — 個人錢包（本機）＋ 每日領幣 — */
+const WALLET_LS='tora_wallet', EARN_LS='tora_earn';
+const EARN_AMT={signin:1, cheer:1, coffee:2, cake:3};
+function getWallet(){ return Number(lsGet(WALLET_LS)||0); }
+function setWallet(n){ lsSet(WALLET_LS,String(Math.max(0,Math.floor(n)))); updateWalletUI(); }
+function _earnState(){ try{ const o=JSON.parse(lsGet(EARN_LS)||'{}'); if(o.day===_todayKey())return o; }catch(e){} return {day:_todayKey()}; }
+function claimEarn(kind){                       // 回傳本次領到的金幣（0＝今天這項已領過）
+  const o=_earnState(); if(o[kind])return 0;
+  o[kind]=true; lsSet(EARN_LS,JSON.stringify(o));
+  const amt=EARN_AMT[kind]||0; if(amt>0)setWallet(getWallet()+amt);
+  return amt;
+}
+function updateWalletUI(){ const w=document.getElementById('walletNum'); if(w)w.textContent=getWallet().toLocaleString('en-US'); }
+
+/* — 輕量金幣提示 — */
+function showCoinToast(text){
+  const t=document.getElementById('coinToast'); if(!t)return;
+  t.textContent=text; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(showCoinToast._t); showCoinToast._t=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+/* — 共享建設進度（Supabase；沒設定則本機） — */
+const TOWN_LS='tora_town_local';
+function _townLocalGet(){ try{return JSON.parse(lsGet(TOWN_LS)||'{}');}catch(e){return {};} }
+async function townRead(){
+  if(SB){ try{ const r=await fetch(_sbUrl('/rest/v1/rpc/get_town'),{method:'POST',headers:_sbHeaders(),body:'{}'}); if(r.ok){const rows=await r.json();const d={};(rows||[]).forEach(x=>{d[x.proj]=Number(x.count)||0;});return d;} }catch(e){} return null; }
+  return _townLocalGet();
+}
+async function townBuild(key,n){
+  if(SB){ try{ const r=await fetch(_sbUrl('/rest/v1/rpc/build_town'),{method:'POST',headers:_sbHeaders(),body:JSON.stringify({k:key,n:n})}); if(r.ok)return Number(await r.json())||0; }catch(e){} return null; }
+  const o=_townLocalGet(); o[key]=(o[key]||0)+n; lsSet(TOWN_LS,JSON.stringify(o)); return o[key];
+}
+let _town={}, _sayIdx={};
+function setTownSay(text){                       // 投幣後浮現一句 TORA 的話（不彈窗、不中斷、輕輕淡入）
+  const s=document.getElementById('townSay'); if(!s)return;
+  s.innerHTML='<div class="sc">🐱</div><div class="st">'+text+'</div>';
+  s.classList.remove('show'); void s.offsetWidth; s.classList.add('show');
+}
+function showStory(rm){
+  const p=document.getElementById('storyPanel'); if(!p||!rm.story)return;
+  p.innerHTML='<div class="stjp">'+(rm.story.jp||'').replace(/\n/g,'<br>')+'</div><div class="stzh">'+(rm.story.zh||'').replace(/\n/g,'<br>')+'</div>';
+  p.classList.remove('show'); void p.offsetWidth; p.classList.add('show');
+}
+function renderTownRooms(){
+  const wrap=document.getElementById('townRooms'); if(!wrap)return; wrap.innerHTML='';
+  (CONFIG.townRooms||[]).forEach(rm=>{
+    const t=_town[rm.key]||0;
+    const pct=Math.max(0,Math.min(100,Math.round(t/rm.cost*100)));
+    const done=t>=rm.cost;
+    const stat=done?'✅ 完成・看故事':('還差 '+(rm.cost-t).toLocaleString('en-US'));
+    const row=el('<div class="room '+(done?'unlocked':'locked')+'">'
+      +'<span class="re">'+rm.emo+'</span>'
+      +'<span class="rl">'+rm.label+'</span>'
+      +'<span class="rbar"><span class="rfill" style="width:'+pct+'%"></span></span>'
+      +'<span class="rstat">'+stat+'</span></div>');
+    row.addEventListener('click',()=>onRoomTap(rm,done));
+    wrap.appendChild(row);
+  });
+}
+async function onRoomTap(rm,done){
+  if(done){ showStory(rm); return; }                                  // 已完成 → 看故事
+  if(getWallet()<=0){ showCoinToast('金幣不夠了，明天再來簽到 🐾'); return; }
+  const prev=_town[rm.key]||0;
+  setWallet(getWallet()-1);                                           // 錢包 -1
+  _town[rm.key]=prev+1; renderTownRooms();                            // 樂觀 +1
+  const fx=document.getElementById('townFx');
+  if(fx&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)){
+    const s=document.createElement('span');s.className='fxbit';s.textContent='🪙';s.style.left=(34+Math.random()*32)+'%';s.style.fontSize='20px';fx.appendChild(s);setTimeout(()=>s.remove(),2000);
+  }
+  if(rm.say){                                                        // 浮現該項目的話：3 句輪播（每投一次換下一句）
+    const arr=Array.isArray(rm.say)?rm.say:[rm.say];
+    _sayIdx[rm.key]=((_sayIdx[rm.key]==null?-1:_sayIdx[rm.key])+1)%arr.length;
+    setTownSay(arr[_sayIdx[rm.key]]);
+  }
+  const v=await townBuild(rm.key,1);                                  // 共享進度 +1（權威值）
+  if(v!=null){ _town[rm.key]=v; renderTownRooms(); if(v>=rm.cost && prev<rm.cost) showStory(rm); }
+}
+async function refreshTown(){
+  updateWalletUI();
+  setTownSay('一枚一枚，慢慢來就好。');                                 // 開啟時的招呼語
+  const d=await townRead(); if(d)_town=d; renderTownRooms();
+}
+
+/* 每日簽到（每台裝置每天一次） */
+(function(){ const got=claimEarn('signin'); if(got>0) setTimeout(()=>showCoinToast('今日簽到 +'+got+' 🪙'),900); })();
+
+/* ════════════════════════════════════════════════════════════
+   ★ 🎬 黑面森林的朋友們・猜猜看頁面（6 個神秘剩影、不揭曉）
+   CONFIG.forestFriends 空陣列 → 顯示 6 個「？」占位；
+   之後放 {img:"網頁圖/friend-1.png"} 進來會自動以黑影顯示。
+   ════════════════════════════════════════════════════════════ */
+const forestModal=document.getElementById('forestModal');
+function renderForest(){
+  const grid=document.getElementById('forestGrid'); if(!grid)return;
+  grid.innerHTML='';
+  const list=Array.isArray(CONFIG.forestFriends)?CONFIG.forestFriends:[];
+  const total=CONFIG.forestTotal||6;
+  let revealed=0;
+  for(let i=0;i<total;i++){
+    const it=list[i]; const has=it&&it.img; const reveal=has&&it.reveal===true; if(reveal)revealed++;
+    let inner;
+    if(reveal){ inner='<img src="'+encodeURI(it.img)+'" alt="森林居民">'; }       // 揭曉＝彩色現身
+    else if(has){ const u=encodeURI(it.img); inner='<span class="silimg" style="-webkit-mask-image:url(\''+u+'\');mask-image:url(\''+u+'\')"></span>'; } // 有圖未揭曉＝剪影
+    else { inner='<span class="sil"><span class="blob"></span></span><span class="q">？</span>'; } // 沒圖＝？占位
+    const slot=el('<div class="fslot'+(reveal?' revealed':'')+'">'+inner+'</div>');
+    slot.addEventListener('click',()=>{ slot.classList.remove('wiggle');void slot.offsetWidth;slot.classList.add('wiggle'); });
+    grid.appendChild(slot);
+  }
+  const dex=document.getElementById('forestDex');
+  if(dex)dex.innerHTML='🌲 森林居民圖鑑 <b>'+revealed+'</b> / '+total;
+}
+let _forestSayTimer=null, _forestSayIdx=0;
+function showForestSay(i){
+  const s=document.getElementById('forestSay'); const list=CONFIG.forestSay||[];
+  if(!s||!list.length)return;
+  const text=list[((i%list.length)+list.length)%list.length].replace(/\n/g,'<br>');
+  s.classList.remove('show');
+  setTimeout(()=>{ s.innerHTML='<div class="st">'+text+'</div>'; s.classList.add('show'); },300);
+}
+function startForestSay(){
+  stopForestSay(); _forestSayIdx=0; showForestSay(0);
+  const list=CONFIG.forestSay||[]; if(list.length<2)return;
+  _forestSayTimer=setInterval(()=>{ _forestSayIdx=(_forestSayIdx+1)%list.length; showForestSay(_forestSayIdx); },3800);
+}
+function stopForestSay(){ if(_forestSayTimer){clearInterval(_forestSayTimer);_forestSayTimer=null;} }
+function openForest(){ if(forestModal){forestModal.classList.add('show'); renderForest(); startForestSay();} }
+function closeForest(){ if(forestModal)forestModal.classList.remove('show'); stopForestSay(); }
+if(forestModal){ forestModal.addEventListener('click',e=>{ if(e.target===forestModal)closeForest(); }); }
+(function(){
+  const c=document.getElementById('forestOpen'); if(!c)return;
+  c.addEventListener('click',openForest);
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openForest();}});
+})();
+
+/* ════════════════════════════════════════════════════════════
+   ★ 🐟 貼圖第一彈・票選（可重複投、全站共享；用同一個 Supabase）
+   需在 Supabase 跑 vote/get_votes 的 SQL（見對話）。沒設定則用本機版。
+   ════════════════════════════════════════════════════════════ */
+const VOTE_LS='tora_votes_local';
+function _voteLocalGet(){ try{return JSON.parse(lsGet(VOTE_LS)||'{}');}catch(e){return {};} }
+async function votesRead(){
+  if(SB){ try{ const r=await fetch(_sbUrl('/rest/v1/rpc/get_votes'),{method:'POST',headers:_sbHeaders(),body:'{}'}); if(r.ok){ const rows=await r.json(); const d={}; (rows||[]).forEach(x=>{d[x.opt]=Number(x.count)||0;}); return d; } }catch(e){} return null; }
+  return _voteLocalGet();
+}
+async function voteAdd(key){
+  if(SB){ try{ const r=await fetch(_sbUrl('/rest/v1/rpc/vote'),{method:'POST',headers:_sbHeaders(),body:JSON.stringify({k:key})}); if(r.ok)return Number(await r.json())||0; }catch(e){} return null; }
+  const o=_voteLocalGet(); o[key]=(o[key]||0)+1; lsSet(VOTE_LS,JSON.stringify(o)); return o[key];
+}
+let _votes={};
+function renderVotes(){
+  const wrap=document.getElementById('voteList'); if(!wrap)return;
+  const opts=CONFIG.stickerVote||[];
+  const total=opts.reduce((s,o)=>s+(_votes[o.key]||0),0);
+  wrap.innerHTML='';
+  opts.forEach(o=>{
+    const n=_votes[o.key]||0;
+    const pct=total>0?Math.round(n/total*100):0;
+    const row=el('<button class="vrow" type="button" data-key="'+o.key+'">'
+      +'<span class="ve">'+o.emo+'</span>'
+      +'<span class="vmeta"><span class="vl">'+o.label+'</span><span class="vs">'+o.sub+'</span></span>'
+      +'<span class="vbar"><span class="vfill" style="width:'+pct+'%"></span></span>'
+      +'<span class="vn">'+n.toLocaleString('en-US')+'</span></button>');
+    row.addEventListener('click',async()=>{
+      _votes[o.key]=(_votes[o.key]||0)+1; renderVotes();           // 樂觀 +1
+      if(o.say)setVoteSay(o.say);                                  // 投票後 TORA 回應
+      const v=await voteAdd(o.key); if(v!=null){ _votes[o.key]=v; renderVotes(); } // 權威值
+    });
+    wrap.appendChild(row);
+  });
+}
+function setVoteSay(text){
+  const s=document.getElementById('voteSay'); if(!s)return;
+  if(!text){ s.classList.remove('show'); s.innerHTML=''; return; }
+  s.innerHTML='<div class="sc">🐱</div><div class="st">'+text+'</div>';
+  s.classList.remove('show'); void s.offsetWidth; s.classList.add('show');
+}
+async function refreshVotes(){ const d=await votesRead(); if(d)_votes=d; renderVotes(); setVoteSay(''); }
+const voteModal=document.getElementById('voteModal');
+function openVote(){ if(voteModal){voteModal.classList.add('show'); refreshVotes();} }
+function closeVote(){ if(voteModal)voteModal.classList.remove('show'); }
+if(voteModal){ voteModal.addEventListener('click',e=>{ if(e.target===voteModal)closeVote(); }); }
+(function(){
+  const c=document.getElementById('voteOpen'); if(!c)return;
+  c.addEventListener('click',openVote);
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openVote();}});
+})();
+
+/* ════════════════════════════════════════════════════════════
+   ★ 🔔 企劃中・敲碗（Discord／周邊，可重複、全站共享；同一個 Supabase）
+   需在 Supabase 跑 wish/get_wishes 的 SQL（見對話）。沒設定則用本機版。
+   ════════════════════════════════════════════════════════════ */
+const WISH_LS='tora_wishes_local';
+function _wishLocalGet(){ try{return JSON.parse(lsGet(WISH_LS)||'{}');}catch(e){return {};} }
+async function wishRead(){
+  if(SB){ try{ const r=await fetch(_sbUrl('/rest/v1/rpc/get_wishes'),{method:'POST',headers:_sbHeaders(),body:'{}'}); if(r.ok){ const rows=await r.json(); const d={}; (rows||[]).forEach(x=>{d[x.item]=Number(x.count)||0;}); return d; } }catch(e){} return null; }
+  return _wishLocalGet();
+}
+async function wishAdd(key){
+  if(SB){ try{ const r=await fetch(_sbUrl('/rest/v1/rpc/wish'),{method:'POST',headers:_sbHeaders(),body:JSON.stringify({k:key})}); if(r.ok)return Number(await r.json())||0; }catch(e){} return null; }
+  const o=_wishLocalGet(); o[key]=(o[key]||0)+1; lsSet(WISH_LS,JSON.stringify(o)); return o[key];
+}
+const wishModal=document.getElementById('wishModal');
+let _wishItem=null, _wishCounts={};
+const WISHDONE_LS='tora_wish_done';
+function _wishDoneGet(){ try{return JSON.parse(lsGet(WISHDONE_LS)||'{}');}catch(e){return {};} }
+function isWishDone(k){ return !!_wishDoneGet()[k]; }
+function markWishDone(k){ const o=_wishDoneGet(); o[k]=true; lsSet(WISHDONE_LS,JSON.stringify(o)); }
+function setWishSay(text){
+  const s=document.getElementById('wishSay'); if(!s)return;
+  if(!text){ s.classList.remove('show'); s.innerHTML=''; return; }
+  s.innerHTML='<div class="sc">🐱</div><div class="st">'+text.replace(/\n/g,'<br>')+'</div>';
+  s.classList.remove('show'); void s.offsetWidth; s.classList.add('show');
+}
+function applyWishDoneUI(){
+  const b=document.getElementById('wishBtn'); if(!b||!_wishItem)return;
+  b.disabled=true; b.classList.add('done');
+  b.innerHTML='<span class="oe">'+(_wishItem.doneEmo||_wishItem.btnEmo||'☕')+'</span>'+(_wishItem.doneBtn||'已經報名了');
+}
+function renderWishCount(){
+  const box=document.getElementById('wishNum'); if(!box||!_wishItem)return;
+  const n=_wishCounts[_wishItem.wishKey];
+  const num=(n==null?'—':n.toLocaleString('en-US'));
+  const emo=_wishItem.countEmo||'🔔', label=_wishItem.countLabel||'敲碗';
+  if(_wishItem.target){                 // 有目標 → 「🏠 小房間居民募集 N / 100」
+    box.innerHTML=emo+' '+label+' <b>'+num+'</b> / '+Number(_wishItem.target).toLocaleString('en-US');
+  }else if(_wishItem.unit){             // 有單位 → 「🧸 等待中的朋友 N 位」
+    box.innerHTML=emo+' '+label+' <b>'+num+'</b> '+_wishItem.unit;
+  }else{                                // 預設 → 「🔔 N 人敲碗」
+    box.innerHTML=emo+' <b>'+num+'</b> <span class="coinlbl">人'+label+'</span>';
+  }
+}
+async function openWish(item){
+  _wishItem=item;
+  const f=document.getElementById('wishFace'); if(f)f.textContent=item.emo;
+  const jp=document.getElementById('wishJp'); if(jp)jp.textContent=item.modalJp||'企劃中。';
+  const zh=document.getElementById('wishZh'); if(zh)zh.innerHTML=item.modalZh||'';
+  const b=document.getElementById('wishBtn'); if(b){ b.disabled=false; b.classList.remove('done'); b.innerHTML='<span class="oe">'+(item.btnEmo||'❤️')+'</span>'+(item.btn||'我想要・敲碗'); }
+  setWishSay('');
+  const fh=document.getElementById('wishFoot'); if(fh)fh.textContent=item.footHint||'';
+  const box=document.getElementById('wishNum'); if(box)box.textContent='—';
+  if(wishModal)wishModal.classList.add('show');
+  if(item.once && isWishDone(item.wishKey)){ applyWishDoneUI(); if(item.say)setWishSay(item.say); } // 已報名 → 顯示已完成＋那句話
+  const d=await wishRead(); if(d)_wishCounts=d; renderWishCount();
+}
+function closeWish(){ if(wishModal)wishModal.classList.remove('show'); }
+if(wishModal){ wishModal.addEventListener('click',e=>{ if(e.target===wishModal)closeWish(); }); }
+(function(){
+  const btn=document.getElementById('wishBtn'), fx=document.getElementById('wishFx');
+  if(!btn)return;
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  btn.addEventListener('click',async()=>{
+    if(!_wishItem)return; const k=_wishItem.wishKey;
+    if(_wishItem.once && isWishDone(k)) return;                               // 一次性、已報名 → 不再計數
+    const fxEmo=_wishItem.btnEmo||'❤️';
+    if(fx&&!reduce){ for(let i=0;i<8;i++){const s=document.createElement('span');s.className='fxbit';s.textContent=fxEmo;s.style.left=(14+Math.random()*70)+'%';s.style.animationDelay=(Math.random()*0.4)+'s';s.style.fontSize=(15+Math.random()*12)+'px';fx.appendChild(s);setTimeout(()=>s.remove(),2000);} }
+    _wishCounts[k]=(_wishCounts[k]||0)+1; renderWishCount();                  // 樂觀 +1
+    if(_wishItem.once){ markWishDone(k); applyWishDoneUI(); }                 // 一次性 → 鎖定按鈕
+    if(_wishItem.say) setWishSay(_wishItem.say);                             // 浮現 TORA 的話
+    const v=await wishAdd(k); if(v!=null){ _wishCounts[k]=v; renderWishCount(); } // 權威值
+  });
+})();
+
+const motes=document.getElementById('motes');
+for(let i=0;i<11;i++){
+  const m=document.createElement('span');m.className='mote';
+  m.style.left=(Math.random()*100)+'%';
+  m.style.animationDuration=(11+Math.random()*12)+'s';
+  m.style.animationDelay=(-Math.random()*16)+'s';
+  const sc=0.5+Math.random()*1.3; m.style.transform=`scale(${sc})`;
+  motes.appendChild(m);
+}
+</script>
+
+<!-- Cloudflare Web Analytics（訪客數/地區/來源・免費・無 cookie） -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "886a8d4c2ba64629a52160ed3ad40ce8"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+<!-- TORA 自製瀏覽追蹤：不重複人數 + 停留時間 → Supabase（需先在 Supabase 跑 tora_sessions 的 SQL）-->
+<script>
+(function(){
+  var SB_URL="https://zjgdfshkswjhpekenrft.supabase.co";
+  var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqZ2Rmc2hrc3dqaHBla2VucmZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxMzI2NjQsImV4cCI6MjA5NTcwODY2NH0.g7rUBWt3Gw48pqJwIVK7-uHRrk9rfh2aouuktZFXCmw";
+  var vid;
+  try{ vid=localStorage.getItem("tora_vid"); if(!vid){ vid=Date.now().toString(36)+Math.random().toString(36).slice(2,10); localStorage.setItem("tora_vid",vid); } }catch(e){ vid="anon"; }
+  var start=Date.now(), sent=false;
+  function send(){
+    if(sent) return; sent=true;
+    var secs=Math.round((Date.now()-start)/1000);
+    var body=JSON.stringify({ vid: vid, p: location.pathname, secs: secs });
+    var url=SB_URL+"/rest/v1/rpc/log_session";
+    try{
+      fetch(url,{ method:"POST", keepalive:true,
+        headers:{ "apikey":SB_KEY, "Authorization":"Bearer "+SB_KEY, "Content-Type":"application/json" },
+        body: body });
+      return;
+    }catch(e){}
+    try{ navigator.sendBeacon(url+"?apikey="+SB_KEY, new Blob([body],{type:"application/json"})); }catch(e){}
+  }
+  addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden") send(); });
+  addEventListener("pagehide", send);
+})();
+</script>
+
+</body>
+</html>
